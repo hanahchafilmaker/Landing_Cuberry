@@ -176,6 +176,7 @@ export const en: Record<string, string> = {
   "언어 선택": "Select language",
 
   // ── 히어로 ──────────────────────────────────────────────────
+  "방송처럼, AI 영상을 연출하세요": "Direct AI video the broadcast way.",
   "방송 전문가들이 이끄는 AI 콘텐츠 기업입니다. 우리가 직접 쓰는 도구를 만들고, 그 도구로 지상파에 방영되는 작품을 만듭니다.":
     "We are an AI content company led by broadcast professionals. We build the tools we use ourselves — and use them to make work that airs on terrestrial television.",
   "IR · 취재 · 제휴 문의": "IR · Press · Partnership",
@@ -699,13 +700,13 @@ export const rules: { pattern: RegExp; replace: (match: RegExpMatchArray) => str
 /** 언어별 문서 제목·설명 (브라우저 탭 · 검색 결과 · SNS 공유) */
 export const meta = {
   ko: {
-    title: "CUBEBERRY · 큐브베리 | Imagine Speaks, AI Completes.",
+    title: "CUBEBERRY · 큐브베리 | 방송처럼, AI 영상을 연출하세요",
     description:
-      "큐브베리(CUBEBERRY)는 방송 전문가들이 이끄는 AI 콘텐츠 기업입니다. 우리가 직접 쓰는 도구 XCONDA를 만들고, 그 도구로 지상파에 방영되는 작품을 만듭니다. 특허 등록, KBS 방영작, 해외 업무협약까지 — 만드는 팀과 만드는 도구를 함께 가진 회사.",
+      "방송처럼, AI 영상을 연출하세요. 큐브베리(CUBEBERRY)는 방송 전문가들이 이끄는 AI 콘텐츠 기업입니다. 우리가 직접 쓰는 도구 XCONDA를 만들고, 그 도구로 지상파에 방영되는 작품을 만듭니다. 특허 등록, KBS 방영작, 해외 업무협약까지 — 만드는 팀과 만드는 도구를 함께 가진 회사.",
   },
   en: {
-    title: "CUBEBERRY | Imagine Speaks, AI Completes.",
+    title: "CUBEBERRY | Direct AI video the broadcast way.",
     description:
-      "CUBEBERRY is an AI content company led by broadcast professionals. We build XCONDA, the tool we use ourselves, and use it to create work that airs on terrestrial television — registered patents, KBS broadcasts and overseas partnerships, with the team and the tool in one place.",
+      "Direct AI video the broadcast way. CUBEBERRY is an AI content company led by broadcast professionals. We build XCONDA, the tool we use ourselves, and use it to create work that airs on terrestrial television — registered patents, KBS broadcasts and overseas partnerships, with the team and the tool in one place.",
   },
 };

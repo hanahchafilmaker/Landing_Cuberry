@@ -181,7 +181,7 @@ console.log("\n[i18n] B. 영어 브라우저 → 자동으로 영어 화면");
   expect("문의 폼 라벨", text(document.querySelector('#contact label span')), "Company / name *");
   expect("푸터 법인 정보", footerLine(document, "CEO"), "CUBEBERRY Inc. · CEO Lee Jin-seo");
   expect("<html lang>", document.documentElement.getAttribute("lang"), "en");
-  expect("제목", document.title, "CUBEBERRY | Imagine Speaks, AI Completes.");
+  expect("제목", document.title, "CUBEBERRY | Direct AI video the broadcast way.");
   expect("EN 버튼이 선택됨", toggle(document)?.querySelector('[lang="en"]')?.getAttribute("aria-pressed"), "true");
   expect("번역되지 않은 한국어가 없음", leftoverKorean(document), []);
   expect("주소에는 아직 언어 파라미터가 없음", dom.window.location.search, "");
@@ -201,7 +201,7 @@ console.log("\n[i18n] C. KO/EN 토글 → 화면·언어 속성·주소·저장�
   await until("영어 전환", () => text(document.querySelector("#history h2")) === "Milestones");
   expect("내비 메뉴", navLabels(document).slice(0, 2), ["Company", "Studio"]);
   expect("<html lang>", document.documentElement.getAttribute("lang"), "en");
-  expect("제목", document.title, "CUBEBERRY | Imagine Speaks, AI Completes.");
+  expect("제목", document.title, "CUBEBERRY | Direct AI video the broadcast way.");
   expect("주소에 ?lang=en", dom.window.location.search, "?lang=en");
   expect("선택 저장", dom.window.localStorage.getItem("cuberry:lang"), "en");
   expect("영어 화면에 한국어 없음", leftoverKorean(document), []);

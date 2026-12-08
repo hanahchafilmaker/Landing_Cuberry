@@ -16,7 +16,7 @@ export const settings = {
   bizNo: "480-88-03079",
   since: "2023.08",
   eyebrow: "REC · CUBEBERRY · SINCE 2023.08",
-  heroTitle: "Imagine Speaks, AI Completes.",
+  heroTitle: "방송처럼, AI 영상을 연출하세요",
   heroSubtitle:
     "방송 전문가들이 이끄는 AI 콘텐츠 기업입니다. 우리가 직접 쓰는 도구를 만들고, 그 도구로 지상파에 방영되는 작품을 만듭니다.",
   heroNote: "IR · 취재 · 제휴 문의",
