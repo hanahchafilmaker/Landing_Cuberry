@@ -149,9 +149,9 @@ const server = createServer(async (req, res) => {
       serveClientFile(req, res, path.join(ROOT, langDir, "index.html"));
       return;
     }
-    if (url.pathname === "/robots.txt" || url.pathname === "/sitemap.xml") {
+    if (["/robots.txt", "/sitemap.xml", "/llms.txt"].includes(url.pathname)) {
       // 저장소 루트의 정적 파일을 그대로 서빙한다(GitHub Pages 도 같은 파일을 본다).
-      serveFile(req, res, path.join(ROOT, url.pathname === "/robots.txt" ? "robots.txt" : "sitemap.xml"));
+      serveFile(req, res, path.join(ROOT, url.pathname.slice(1)));
       return;
     }
     // 검색엔진 소유확인 파일 (Search Console · 네이버 서치어드바이저의 HTML 파일 방식).
@@ -191,8 +191,7 @@ const server = createServer(async (req, res) => {
       serveFile(req, res, path.join(ROOT, "index.html"));
       return;
     }
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end("Not found");
+    serveFile(req, res, path.join(ROOT, "404.html"), { status: 404 });
   } catch (error) {
     const status = error.status || 500;
     if (status >= 500) console.error(error);

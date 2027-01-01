@@ -33,10 +33,12 @@ export function priceToKrw(price: string): number | null {
 
 /** 주소 문자열에서 schema.org PostalAddress 를 만든다(도로명·시/도 분리 없이 한 줄로도 유효). */
 function postalAddress(address: string, locality: string) {
+  const postalCode = address.match(/\b(\d{5})\b/)?.[1];
   return {
     "@type": "PostalAddress",
-    streetAddress: address,
+    streetAddress: address.replace(/\s*\d{5}$/, ""),
     addressLocality: locality,
+    ...(postalCode ? { postalCode } : {}),
     addressCountry: "KR",
   };
 }
@@ -46,7 +48,6 @@ function postalAddress(address: string, locality: string) {
  * 참조하므로, 이 스크립트만 읽어도 회사·사이트·상품·FAQ 관계가 한 덩어리로 해석된다.
  */
 export function buildStructuredData() {
-  const [hq, branch] = offices;
 
   const webSite = {
     "@type": "WebSite",
@@ -66,13 +67,13 @@ export function buildStructuredData() {
     "@id": `${SITE_ORIGIN}/#locations`,
     name: "큐브베리 사업장",
     numberOfItems: offices.length,
-    itemListElement: [hq, branch].filter(Boolean).map((office, index) => ({
+    itemListElement: offices.map((office, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
         "@type": "Place",
         name: office.kicker,
-        address: postalAddress(office.address, office.kicker.includes("광주") ? "광주" : "부천"),
+        address: postalAddress(office.address, "광주"),
         parentOrganization: { "@id": ORG_ID },
       },
     })),

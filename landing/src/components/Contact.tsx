@@ -20,7 +20,8 @@ async function sendInquiry(form: HTMLFormElement, t: Translate) {
     company: String(data.get("contactName") || "").trim(),
     email: String(data.get("email") || "").trim(),
     phone: String(data.get("phone") || "").trim(),
-    projectType: "랜딩 무료 상담",
+    projectType: String(data.get("projectType") || "기타").trim(),
+    privacyConsent: data.get("privacyConsent") === "on",
     brief: String(data.get("brief") || "").trim(),
     // 허니팟 — 사람은 못 보는 숨은 칸. 봇만 채우고 서버는 채워진 문의를 버린다.
     website: String(data.get("website") || "").trim(),
@@ -165,7 +166,7 @@ export function Contact() {
             </a>
           </div>
 
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-4 grid max-w-xl gap-4">
             {offices.map((office) => (
               <div
                 key={office.kicker}
@@ -266,6 +267,20 @@ export function Contact() {
                 {/* Turnstile siteKey 가 있을 때만 그려지는 자리 (CF 가 숨은 응답 칸을 만든다) */}
                 <div ref={widgetRef} />
                 <div className="mt-6 flex flex-col gap-4">
+                  <label className="block">
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-faint">
+                      {t("문의 유형 *")}
+                    </span>
+                    <select required name="projectType" defaultValue="제작 상담" className={inputClass}>
+                      {["제작 상담", "교육 · 강의", "공공 · 조달", "제휴 · 파트너", "투자 · IR", "언론 · 취재", "기타"].map(
+                        (option) => (
+                          <option key={option} value={option}>
+                            {t(option)}
+                          </option>
+                        ),
+                      )}
+                    </select>
+                  </label>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <label className="block">
                       <span className="font-mono text-[10px] tracking-[0.14em] text-faint">
@@ -323,6 +338,21 @@ export function Contact() {
                     />
                   </label>
                 </div>
+
+                <label className="mt-5 flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-body">
+                  <input
+                    required
+                    type="checkbox"
+                    name="privacyConsent"
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#f4b400]"
+                  />
+                  <span>
+                    {t("개인정보 수집 · 이용에 동의합니다. (필수)")}
+                    <span className="block text-[12px] text-faint">
+                      {t("수집 항목: 회사/이름, 이메일, 연락처, 문의 내용 · 이용 목적: 문의 확인과 회신")}
+                    </span>
+                  </span>
+                </label>
 
                 {status.state === "error" && (
                   <p

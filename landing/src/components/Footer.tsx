@@ -1,4 +1,4 @@
-import { footerGroups, settings as defaults } from "@/data/content";
+import { footerGroups, offices, settings as defaults } from "@/data/content";
 import { useContent } from "@/cms/ContentContext";
 import { Logo } from "@/components/Logo";
 import { useI18n } from "@/i18n/LanguageContext";
@@ -21,6 +21,7 @@ export function Footer() {
             {t("{legal} · 대표 {ceo}", { legal: t(defaults.legalName), ceo: t(defaults.ceo) })}
           </span>
           <span>{t("사업자등록번호 {bizNo}", { bizNo: defaults.bizNo })}</span>
+          <span>{t(offices[0].address)}</span>
           <span className="flex flex-wrap gap-x-2">
             <a
               href={`mailto:${settings.email}`}
@@ -50,14 +51,34 @@ export function Footer() {
         ))}
       </div>
 
+      <div className="shell flex flex-wrap gap-x-5 gap-y-2 pb-8 text-[13px]">
+        <a
+          href="https://www.xconda.ai/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-body no-underline transition-colors hover:text-paper"
+        >
+          XCONDA ↗
+        </a>
+        <a
+          href="https://hub.xconda.ai/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-body no-underline transition-colors hover:text-paper"
+        >
+          {t("XCONDA 허브 ↗")}
+        </a>
+      </div>
+
       <div className="shell flex flex-col items-start justify-between gap-3 border-t border-line py-6 font-mono text-[11px] text-faint sm:flex-row sm:items-center">
         <span>
-          {t("© 2026 {brand} · {brandKo} — Imagine Speaks, AI Completes.", {
+          {t("© {year} {brand} · {brandKo} — Imagine Speaks, AI Completes.", {
+            year: String(new Date().getFullYear()),
             brand: settings.brand,
             brandKo: t(settings.brandKo),
           })}
         </span>
-        <span>SEOUL · GWANGJU · BUCHEON</span>
+        <span>GWANGJU</span>
       </div>
     </footer>
   );

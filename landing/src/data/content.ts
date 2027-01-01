@@ -134,6 +134,7 @@ export const founder = {
 export type HistoryItem = { date: string; text: string };
 
 export const history: HistoryItem[] = [
+  { date: "2026.12", text: "K-AI Startup Pitch Awards 2026 장려상 수상" },
   { date: "2026.10", text: "특허 등록 · 온톨로지 제약 기반 시퀀스형 콘텐츠 생성 기법" },
   { date: "2026.09", text: "ACE Fair 2026에서 홍콩·중국 기업 4곳과 업무협약 체결" },
   {
@@ -206,8 +207,10 @@ export const patents: Patent[] = [
 
 /** OFFICES */
 export const offices = [
-  { kicker: "본사 · 광주", address: "전남광주특별시 충장로 69-12, 2층" },
-  { kicker: "지사 · 부천", address: "경기도 부천시 부천로198번길 18, 춘의테크노파크II" },
+  {
+    kicker: "본사 · 광주",
+    address: "전남광주통합특별시 동구 금남로 193-12, 301호(금남로4가, 광주AI창업캠프2호) 61472",
+  },
 ];
 
 /** 푸터 메뉴 (E안: 회사소개 / 스튜디오 / 엑스콘다) */
@@ -225,7 +228,7 @@ export const footerGroups = [
   {
     title: "엑스콘다",
     href: "#lab",
-    lines: ["TURN · 블로킹보드 · FLEXBOARD", "요금제 · 파트너 · 가이드"],
+    lines: ["TURN · 블로킹보드 · FLEXBOARD", "XCONDA 허브 · 가이드"],
   },
 ];
 

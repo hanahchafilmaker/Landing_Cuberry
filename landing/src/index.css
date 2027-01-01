@@ -315,3 +315,13 @@
     transform: none;
   }
 }
+
+/* 모바일에서는 장식용 라벨도 12px 아래로 내려가지 않게 한다. */
+@media (max-width: 640px) {
+  .text-\[8px\],
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\] {
+    font-size: 12px !important;
+  }
+}

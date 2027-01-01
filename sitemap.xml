@@ -11,7 +11,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.cuberry.kr/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <image:image>
       <image:loc>https://www.cuberry.kr/images/og-cover.jpg</image:loc>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://www.cuberry.kr/?lang=en</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <image:image>
       <image:loc>https://www.cuberry.kr/images/og-cover.jpg</image:loc>
