@@ -577,15 +577,26 @@ export const en: Record<string, string> = {
   "큐브베리는 XCONDA의 Turn, FlexBoard, Blocking Board를 활용해 공간·캐릭터·동선을 제작 단계에서 관리합니다.":
     "CUBEBERRY uses XCONDA's TURN, FLEXBOARD and BLOCKING BOARD to manage space, characters and blocking during production.",
 
+  "K-AI Startup Pitch Awards 2026 장려상 수상": "Encouragement Award, K-AI Startup Pitch Awards 2026",
+
   // ── 문의 ────────────────────────────────────────────────────
   "문의 내용에 맞는 창구로 바로 연결됩니다. 회사소개서가 필요하시면 이 폼이나 메일로 요청만 남겨주세요.":
     "We'll put you through to the right desk. If you need our company deck, just ask through this form or by email.",
   "본사 · 광주": "HQ · Gwangju",
-  "전남광주특별시 충장로 69-12, 2층": "2F, 69-12 Chungjang-ro, Gwangju, Korea",
-  "지사 · 부천": "Office · Bucheon",
-  "경기도 부천시 부천로198번길 18, 춘의테크노파크II":
-    "Chunui Techno Park II, 18 Bucheon-ro 198beon-gil, Bucheon, Gyeonggi-do, Korea",
+  "전남광주통합특별시 동구 금남로 193-12, 301호(금남로4가, 광주AI창업캠프2호) 61472":
+    "301, 193-12 Geumnam-ro, Dong-gu, Gwangju, Korea 61472 (Gwangju AI Startup Camp 2)",
   "상담 신청": "Request a consultation",
+  "문의 유형 *": "Inquiry type *",
+  "제작 상담": "Production",
+  "교육 · 강의": "Education & lectures",
+  "공공 · 조달": "Public sector & procurement",
+  "제휴 · 파트너": "Partnerships",
+  "투자 · IR": "Investment & IR",
+  "언론 · 취재": "Press & media",
+  "개인정보 수집 · 이용에 동의합니다. (필수)": "I agree to the collection and use of my personal information. (Required)",
+  "수집 항목: 회사/이름, 이메일, 연락처, 문의 내용 · 이용 목적: 문의 확인과 회신":
+    "Collected: company/name, email, phone and message · Purpose: reviewing and replying to your inquiry",
+  "개인정보 수집 · 이용 동의가 필요합니다.": "Please agree to the collection and use of your personal information.",
   "프로젝트 정보를 간단히 남겨주시면 맞춤 제안을 드립니다.":
     "Leave a few details about the project and we'll come back with a tailored proposal.",
   "회사 / 이름 *": "Company / name *",
@@ -611,12 +622,15 @@ export const en: Record<string, string> = {
   // ── 푸터 ────────────────────────────────────────────────────
   "{legal} · 대표 {ceo}": "{legal} · CEO {ceo}",
   "사업자등록번호 {bizNo}": "Business registration no. {bizNo}",
+  "© {year} {brand} · {brandKo} — Imagine Speaks, AI Completes.":
+    "© {year} {brand} · {brandKo} — Imagine Speaks, AI Completes.",
+  "XCONDA 허브 ↗": "XCONDA Hub ↗",
   "개요 · 리더십 · 연혁": "Overview · leadership · milestones",
   "기술·특허 · 뉴스": "Technology & patents · news",
   "포트폴리오 · 제작 프로세스": "Portfolio · production process",
   "오리지널 IP · 팀 · 제작 대행": "Original IP · team · production services",
   "TURN · 블로킹보드 · FLEXBOARD": "TURN · Blocking Board · FLEXBOARD",
-  "요금제 · 파트너 · 가이드": "Pricing · partners · guides",
+  "XCONDA 허브 · 가이드": "XCONDA Hub · guides",
 };
 
 /**

@@ -156,15 +156,15 @@ export function addVary(res, value) {
 }
 
 // 버퍼를 (가능하면 압축해서) 보낸다. ETag 재검증이면 304 로 끝낸다.
-export function writeBody(req, res, buffer, { type, cacheControl, etag, encoding }) {
+export function writeBody(req, res, buffer, { type, cacheControl, etag, encoding, status = 200 }) {
   const headers = {
     "Content-Type": type,
     "Cache-Control": cacheControl,
     "X-Content-Type-Options": "nosniff",
   };
   if (CONTENT_SECURITY_POLICY) headers["Content-Security-Policy"] = CONTENT_SECURITY_POLICY;
-  if (etag) headers.ETag = etag;
-  if (matchesEtag(req, etag)) {
+  if (etag && status === 200) headers.ETag = etag;
+  if (status === 200 && matchesEtag(req, etag)) {
     res.writeHead(304, headers);
     res.end();
     return;
@@ -176,7 +176,7 @@ export function writeBody(req, res, buffer, { type, cacheControl, etag, encoding
     addVary(res, "Accept-Encoding");
   }
   headers["Content-Length"] = body.length;
-  res.writeHead(200, headers);
+  res.writeHead(status, headers);
   if (req.method === "HEAD") {
     res.end();
     return;
@@ -188,7 +188,7 @@ export function fileEtag(stat) {
   return `W/"${stat.size.toString(36)}-${Math.floor(stat.mtimeMs).toString(36)}"`;
 }
 
-export function serveFile(req, res, filePath) {
+export function serveFile(req, res, filePath, { status = 200 } = {}) {
   if (!existsSync(filePath) || !statSync(filePath).isFile()) {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" });
     res.end("Not found");
@@ -214,11 +214,12 @@ export function serveFile(req, res, filePath) {
       cacheControl: filePath.endsWith("index.html") ? "no-cache" : "public, max-age=3600",
       etag,
       encoding,
+      status,
     });
     return;
   }
 
-  if (matchesEtag(req, etag)) {
+  if (status === 200 && matchesEtag(req, etag)) {
     res.writeHead(304, { ETag: etag, "Cache-Control": "public, max-age=3600" });
     res.end();
     return;
@@ -251,7 +252,7 @@ export function serveFile(req, res, filePath) {
       return;
     }
   }
-  res.writeHead(200, {
+  res.writeHead(status, {
     "Content-Type": type,
     "Content-Length": stat.size,
     "Accept-Ranges": "bytes",

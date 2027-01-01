@@ -110,7 +110,7 @@ expect("그래프: WebSite · ItemList · OfferCatalog · FAQPage", graph.map((n
 expect("WebSite 의 publisher 가 회사를 가리킴", site?.publisher?.["@id"], `${OFFICIAL}/#organization`);
 expect("WebSite 주소 = 정본", site?.url, `${OFFICIAL}/`);
 expect("WebSite 언어(ko-KR · en)", site?.inLanguage, ["ko-KR", "en"]);
-expect("사업장 2곳", typeOf("ItemList")?.numberOfItems, 2);
+expect("사업장 1곳", typeOf("ItemList")?.numberOfItems, 1);
 
 // 상품 가격은 content.ts 의 표시 문구에서 숫자로 변환된다 — 화면 가격과 어긋나면 실패.
 const offers = catalog?.itemListElement || [];
@@ -247,7 +247,7 @@ for (const name of verifyFiles) {
 }
 // 이름 규칙 밖의 *.html 이 루트에 늘어나면 서버 라우트·robots 가정이 흔들린다.
 const strayHtml = rootFiles.filter(
-  (name) => /\.(html|xml)$/i.test(name) && !isVerificationFile(name) && !["index.html", "sitemap.xml"].includes(name),
+  (name) => /\.(html|xml)$/i.test(name) && !isVerificationFile(name) && !["index.html", "sitemap.xml", "404.html"].includes(name),
 );
 expect("규칙 밖의 루트 html/xml 없음", strayHtml, []);
 
