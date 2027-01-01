@@ -4,7 +4,7 @@ import { Logo } from "@/components/Logo";
 import { useI18n } from "@/i18n/LanguageContext";
 
 /**
- * 푸터 — E안은 4개 열(회사 정보 · 회사소개 · 스튜디오 · 엑스콘다)이고
+ * 푸터 — 회사 정보와 v3 메뉴 5개 그룹(회사 · 작품 · 사업 · 제작 기술 · 소식),
  * 사업자 정보·연락처를 첫 열에 그대로 박아둔다.
  */
 export function Footer() {
@@ -14,7 +14,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-ink-2">
-      <div className="shell grid gap-8 py-14 text-[13px] text-mute sm:grid-cols-2 lg:grid-cols-4">
+      <div className="shell grid gap-8 py-14 text-[13px] text-mute sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <div className="flex flex-col gap-2">
           <Logo brand={settings.brand} className="text-[15px]" />
           <span>
@@ -67,6 +67,15 @@ export function Footer() {
           className="text-body no-underline transition-colors hover:text-paper"
         >
           {t("XCONDA 허브 ↗")}
+        </a>
+        <a href="#privacy" className="text-body no-underline transition-colors hover:text-paper">
+          {t("개인정보처리방침")}
+        </a>
+        <a href="#terms" className="text-body no-underline transition-colors hover:text-paper">
+          {t("이용약관")}
+        </a>
+        <a href="#media-kit" className="text-body no-underline transition-colors hover:text-paper">
+          {t("미디어 키트")}
         </a>
       </div>
 

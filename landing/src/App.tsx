@@ -20,15 +20,20 @@ import { Pricing } from "./components/Pricing";
 import { Process } from "./components/Process";
 import { Faq } from "./components/Faq";
 import { Contact } from "./components/Contact";
+import { Services } from "./components/Services";
+import { Newsroom } from "./components/Newsroom";
 import { Footer } from "./components/Footer";
+import { LegalDialog } from "./components/LegalDialog";
 
 /**
- * FLEXBOARD Design v2 · E안 의 내용 순서를 그대로 두고, 네 개 탭으로 나눠 담는다.
+ * 통합 시안 v3(2027-01-01)의 메뉴 구성을 여섯 개 탭으로 나눠 담는다.
  *
- *   회사소개 · 히어로 → 숫자 → 두 섹터 → 하는 일 → 대표 → 연혁 → 특허
- *   스튜디오 · 작품 → 팀 → 제작 구조
- *   엑스콘다 · XCONDA → 상품
- *   문의     · FAQ → 문의 폼
+ *   회사      · 히어로 → 지표 → 두 섹터 → 하는 일 → 대표 → 연혁 → 특허
+ *   작품      · 작품(CMS) → 팀 → 제작 구조
+ *   사업      · 서비스(영상 제작·교육·공공) → 제작 상품
+ *   제작 기술 · XCONDA(Flex Board·TURN·Blocking Board)
+ *   소식      · 뉴스룸(공지·언론·인사이트·미디어 키트)
+ *   문의      · FAQ → 문의 폼
  *
  * 탭 구성은 landing/src/tabs/config.ts 한 곳에서 관리하고,
  * 상단 메뉴·주소 해시(#works 등)·본문 앵커가 모두 같은 정의를 따라간다.
@@ -73,16 +78,25 @@ function Landing() {
         </TabPanel>
 
         <TabPanel tab={TABS[2]}>
-          <AILab />
+          <Services />
           <Pricing />
         </TabPanel>
 
         <TabPanel tab={TABS[3]}>
+          <AILab />
+        </TabPanel>
+
+        <TabPanel tab={TABS[4]}>
+          <Newsroom />
+        </TabPanel>
+
+        <TabPanel tab={TABS[5]}>
           <Faq />
           <Contact />
         </TabPanel>
       </main>
       <Footer />
+      <LegalDialog />
       <p className="sr-only" aria-live="polite">
         {t("현재 탭: {tab}", { tab: t(TABS.find((tab) => tab.id === active)?.label ?? "") })}
       </p>

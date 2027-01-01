@@ -20,7 +20,9 @@ export function Stats() {
           >
             <span className="text-[56px] font-bold leading-none tracking-[-0.03em] text-paper">
               {stat.value}
-              <span className="text-[20px] tracking-normal text-mute">{t(stat.suffix)}</span>
+              {stat.suffix && (
+                <span className="text-[20px] tracking-normal text-mute">{t(stat.suffix)}</span>
+              )}
             </span>
             <span className="text-sm text-body">{t(stat.label)}</span>
             {stat.note && (

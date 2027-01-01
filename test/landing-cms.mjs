@@ -157,7 +157,7 @@ const pricing = document.querySelector("#pricing");
 expect("상품 카드 개수", pricing?.querySelectorAll("article").length, 2);
 expect("상품명 저장값", [...pricing.querySelectorAll("article h3")].map(text), ["관리형 숏폼", "브랜드 필름"]);
 expect("상품 가격 저장값", [...pricing.querySelectorAll("article")].map((card) => text(card).includes("39만원~") || text(card).includes("89만원~")), [true, true]);
-expect("프로젝트 문의 CTA", text(document.querySelector('#top a[href="#contact"]')), "프로젝트 상담하기");
+expect("프로젝트 문의 CTA", text(document.querySelector('#top a[href="#contact"]')), "제작 문의");
 expect("히어로와 상품 카드 사이 가격 중복 없음", document.querySelectorAll('#top a[href="#pricing"]').length, 0);
 
 const works = document.querySelector("#works");

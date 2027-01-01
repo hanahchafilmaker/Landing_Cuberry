@@ -1,9 +1,23 @@
 # cuberry-v3-20270101 — cuberry.kr 통합 시안 v3 (수정본)
 
 2027-01-01 받은 통합 시안 v3 단일 HTML을 검토해 고친 버전이다.
-**아직 운영 페이지가 아니다.** 운영 랜딩은 루트 `index.html`(소스 `landing/src/`)이며,
-이 폴더는 `design-incoming/` 규칙대로 디자인 기준값으로만 쓴다.
-운영 반영은 이 파일을 `landing/src/` React 소스로 옮기는 별도 작업으로 한다.
+이 폴더는 `design-incoming/` 규칙대로 디자인 기준값으로 보관한다.
+
+## 운영 반영 상태 (2027-01-01, PR #74)
+
+시안 구성을 `landing/src/` React 소스로 이식했고 `npm run build:landing`으로
+루트 `index.html`까지 갱신했다. **머지·배포 전이라 아직 운영 사이트에는 안 나갔다.**
+
+- 탭 6개: 회사(#top) · 작품(#works) · 사업(#business) · 제작 기술(#lab) · 소식(#news) · 문의(#contact)
+- 기존 CMS/admin 연동 유지: 히어로·작품·팀·상품·FAQ는 어드민 값이 우선,
+  문의는 기존 `POST /api/partnership` + 폼 토큰 + Turnstile + 허니팟 그대로
+- 사업(Services)·소식(Newsroom)·법적 고지 모달 신규, 소식 데이터는 `landing/src/data/news.ts`,
+  법적 고지 본문은 `landing/src/data/legal.ts`, 영문 번역은 `landing/src/i18n/messages.ts`
+- `/privacy`·`/terms` 직접 주소는 서버 302 + 정적 별칭 페이지(`privacy/`·`terms/`)로
+  랜딩 모달(/#privacy · /#terms)로 넘긴다
+- 히어로 기본 카피는 v3 문구로 바꿨지만, **라이브 어드민에 저장된 히어로 문구가 우선**이라
+  배포 후 어드민 사이트 설정에서 제목·소개를 v3 문구로 바꿔야 화면에 반영된다
+  (seed 기본값은 v3 문구로 갱신해 둠)
 
 ## 이번 수정 (2027-01-01)
 
@@ -32,6 +46,6 @@ KBS 3편·KOCCA 4편도 같은 파일 통계와 일치. OG 이미지·로고는 
 - [ ] 공식 SNS 실제 URL (파일에 링크 없음. 개인 계정과 섞지 말 것)
 - [ ] 미디어 키트 ZIP 실파일 (생기면 다운로드 버튼 복원)
 - [ ] 뉴스레터 접수 엔드포인트 (생기면 「컷 노트」 섹션 복원)
-- [ ] `/privacy`·`/terms` 본문 최종본 (지금은 모달로만 열림. 직접 주소 라우팅은 운영 반영 시 서버 처리 필요)
+- [ ] `/privacy`·`/terms` 본문 최종본 (모달 + 직접 주소 리다이렉트까지 구현됨. 본문 확정만 남음)
 - [ ] 포트폴리오 전체 편수 확정 (51편 근거 확인되면 지표 복원 가능)
 - [ ] 로고 확정본(2026-12-30) 기준으로 `images/logo-512.png`·미디어 키트 교체 여부

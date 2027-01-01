@@ -16,9 +16,9 @@ export const settings = {
   bizNo: "480-88-03079",
   since: "2023.08",
   eyebrow: "REC · CUBEBERRY · SINCE 2023.08",
-  heroTitle: "방송처럼, AI 영상을 연출하세요",
+  heroTitle: "방송 제작진이 만드는 AI 드라마와 브랜드 영상",
   heroSubtitle:
-    "방송 전문가들이 이끄는 AI 콘텐츠 기업입니다. 우리가 직접 쓰는 도구를 만들고, 그 도구로 지상파에 방영되는 작품을 만듭니다.",
+    "큐브베리는 대본과 콘티부터 AI 장면 제작, 편집과 납품까지 한 팀이 맡습니다.",
   heroNote: "IR · 취재 · 제휴 문의",
   email: "ceo@cubeberry.ai",
   phone: "070-8095-2302",
@@ -47,22 +47,22 @@ export const stats = [
     note: "KIPO 특허증 기준",
   },
   {
-    value: 3,
-    suffix: " 편",
-    label: "KBS 지상파 방영작",
-    note: "2026 공사창립 대기획 〈성물〉 · 2025 6.25 특집, 어린이날 특집",
-  },
-  {
-    value: 4,
-    suffix: " 편",
-    label: "KOCCA 콘텐츠랩 AI 웹드라마",
-    note: "2026 · 현역 감독 4팀",
-  },
-  {
     value: 6,
     suffix: " 곳",
     label: "해외 업무협약 · 2026",
     note: "싱가포르 2 · 홍콩 1 · 중국 3",
+  },
+  {
+    value: "3+4",
+    suffix: "",
+    label: "KBS · KOCCA",
+    note: "KBS 방영 3 · AI 웹드라마 4",
+  },
+  {
+    value: "K-AI",
+    suffix: "",
+    label: "장려상",
+    note: "Startup Pitch Awards · 2026.12",
   },
 ];
 
@@ -213,23 +213,65 @@ export const offices = [
   },
 ];
 
-/** 푸터 메뉴 (E안: 회사소개 / 스튜디오 / 엑스콘다) */
+/** 푸터 메뉴 (통합 시안 v3: 회사 / 작품 / 사업 / 제작 기술 / 소식) */
 export const footerGroups = [
   {
-    title: "회사소개",
+    title: "회사",
     href: "#top",
-    lines: ["개요 · 리더십 · 연혁", "기술·특허 · 뉴스"],
+    lines: ["개요 · 리더십 · 연혁", "기술 · 특허"],
   },
   {
-    title: "스튜디오",
+    title: "작품",
     href: "#works",
-    lines: ["포트폴리오 · 제작 프로세스", "오리지널 IP · 팀 · 제작 대행"],
+    lines: ["포트폴리오 · 제작 프로세스", "오리지널 IP · 팀"],
   },
   {
-    title: "엑스콘다",
-    href: "#lab",
-    lines: ["TURN · 블로킹보드 · FLEXBOARD", "XCONDA 허브 · 가이드"],
+    title: "사업",
+    href: "#business",
+    lines: ["영상 제작 · 교육·특강", "공공·조달 협력 · 제작 상품"],
   },
+  {
+    title: "제작 기술",
+    href: "#lab",
+    lines: ["Flex Board · TURN · Blocking Board", "XCONDA 허브 · 가이드"],
+  },
+  {
+    title: "소식",
+    href: "#news",
+    lines: ["공지 · 언론·홍보 · 인사이트", "미디어 키트"],
+  },
+];
+
+/** 사업 — 통합 시안 v3 SERVICES */
+export const businessServices = [
+  {
+    num: "01",
+    title: "영상 제작",
+    desc: "드라마 한 편부터 다큐멘터리의 한 장면, 제품을 알리는 브랜드 필름까지 필요한 범위를 정해 제작합니다.",
+    proof: "비치오네 주얼리 · 지메틱 AI 브랜드 필름",
+    cta: "제작 일정 문의",
+  },
+  {
+    num: "02",
+    title: "교육·특강",
+    desc: "제작진과 함께 대본을 컷으로 나누고, 인물과 배경이 이어지는 장면을 만들어 보는 실습 과정을 설계합니다.",
+    proof: "한국드라마제작사협회 · 현업 PD 33명 AI 제작 실습",
+    cta: "교육 과정 문의",
+  },
+  {
+    num: "03",
+    title: "공공·조달 협력",
+    desc: "기관의 사업 목적과 일정에 맞춰 콘텐츠 제작, 참여자 실습, 완성작 상영까지 프로그램을 함께 구성합니다.",
+    proof: "한국콘텐츠진흥원 · 뉴미디어 신기술 콘텐츠랩 운영",
+    cta: "기관 협력 문의",
+  },
+];
+
+/** 제작 기술 — 통합 시안 v3의 XCONDA 3요소 */
+export const techTools = [
+  { name: "Flex Board", desc: "대본을 컷별 콘티로 정리" },
+  { name: "TURN", desc: "다른 각도에서 볼 배경 준비" },
+  { name: "Blocking Board", desc: "인물 동선과 카메라 위치 설계" },
 ];
 
 export const b2bItems = [

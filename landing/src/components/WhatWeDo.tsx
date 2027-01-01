@@ -7,7 +7,7 @@ export function WhatWeDo() {
   const { t } = useI18n();
 
   return (
-    <section className="section">
+    <section id="what" className="section">
       <div className="shell flex flex-wrap items-start gap-x-12 gap-y-8">
         <div className="flex min-w-[240px] flex-1 flex-col gap-2.5">
           <span className="eyebrow">WHAT WE DO</span>

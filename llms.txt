@@ -1,12 +1,14 @@
 # CUBEBERRY · 큐브베리
 
-> 방송 전문가들이 이끄는 AI 콘텐츠 기업입니다. 자체 개발 플랫폼 XCONDA를 만들고, 그 도구로 방송·브랜드·공공 분야의 AI 영상을 제작합니다.
+> 방송 제작진이 만드는 AI 드라마와 브랜드 영상. 대본과 콘티부터 AI 장면 제작, 편집과 납품까지 한 팀이 맡는 영상 제작사이며, AI 영상 제작 도구 XCONDA를 개발합니다.
 
 ## 공식 링크
 
-- [큐브베리 홈](https://www.cuberry.kr/): 회사, 스튜디오, 포트폴리오, 제작 상품, 문의
+- [큐브베리 홈](https://www.cuberry.kr/): 회사, 작품, 사업, 제작 기술, 소식, 문의
 - [XCONDA](https://www.xconda.ai/): AI 영상 제작 플랫폼
 - [XCONDA 허브](https://hub.xconda.ai/): 제품 공지, 가이드, 인사이트의 정본
+- [개인정보처리방침](https://www.cuberry.kr/privacy)
+- [이용약관](https://www.cuberry.kr/terms)
 
 ## 회사 정보
 

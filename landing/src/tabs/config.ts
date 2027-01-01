@@ -1,10 +1,11 @@
 // ─────────────────────────────────────────────────────────────
-// 랜딩 콘텐츠 탭 — 긴 한 페이지를 네 개 탭으로 나눠 본다.
+// 랜딩 콘텐츠 탭 — 긴 한 페이지를 여섯 개 탭으로 나눠 본다.
 //
 // 2026-10-14 대표님 요청: "탭을 나눠서 보고 싶다"
+// 2027-01-01 통합 시안 v3 반영: 회사 · 작품 · 사업 · 제작 기술 · 소식 · 문의
 //   · 탭 이름은 상단 메뉴와 **같은 문구**를 쓴다(사전에 번역이 이미 있다)
 //   · sections = 그 탭에 들어가는 섹션 id — 주소의 #해시로 바로 열 때
-//     어느 탭을 켜야 하는지 찾는 데 쓴다 (예: /#works → 스튜디오 탭)
+//     어느 탭을 켜야 하는지 찾는 데 쓴다 (예: /#works → 작품 탭)
 //   · 섹션은 탭을 바꿔도 DOM 에 그대로 남는다(검색엔진·CMS·기존 테스트가 그대로 동작)
 //
 // 탭 구성을 바꾸고 싶으면 이 파일의 TABS 만 고치면 된다.
@@ -25,21 +26,33 @@ export interface TabDef {
 export const TABS: TabDef[] = [
   {
     id: "about",
-    label: "회사소개",
+    label: "회사",
     href: "#top",
-    sections: ["top", "sectors", "founder", "history", "patents"],
+    sections: ["top", "sectors", "what", "founder", "history", "patents"],
   },
   {
     id: "studio",
-    label: "스튜디오",
+    label: "작품",
     href: "#works",
     sections: ["works", "team", "process"],
   },
   {
+    id: "business",
+    label: "사업",
+    href: "#business",
+    sections: ["business", "pricing"],
+  },
+  {
     id: "xconda",
-    label: "엑스콘다",
+    label: "제작 기술",
     href: "#lab",
-    sections: ["lab", "pricing"],
+    sections: ["lab"],
+  },
+  {
+    id: "news",
+    label: "소식",
+    href: "#news",
+    sections: ["news", "media-kit"],
   },
   {
     id: "contact",
