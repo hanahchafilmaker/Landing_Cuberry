@@ -1,8 +1,8 @@
 // 콘텐츠 탭 동작 검증 (jsdom · 실제 빌드 번들을 그대로 돌린다)
 //
 // 2026-10-14 대표님 요청: "탭을 나눠서 보고 싶다"
-// 긴 한 페이지를 네 탭(회사소개 · 스튜디오 · 엑스콘다 · 문의)으로 나눈 뒤,
-//   [1] 첫 화면은 지금까지와 같다 (회사소개 탭 = 히어로부터)
+// 긴 한 페이지를 여섯 탭(회사 · 작품 · 사업 · 제작 기술 · 소식 · 문의)으로 나눈 뒤,
+//   [1] 첫 화면은 지금까지와 같다 (회사 탭 = 히어로부터)
 //   [2] 탭을 누르면 화면이 바뀌고 주소에 해시가 남는다 (#works …)
 //   [3] 그 해시로 바로 들어오면 그 탭이 켜진다 (공유·북마크·뒤로가기)
 //   [4] 상단 메뉴·본문 앵커도 같은 규칙으로 탭을 켠다
@@ -29,9 +29,11 @@ const bundle = source.slice(bundleStart, bundleEnd);
 
 /** 탭 정의 (landing/src/tabs/config.ts 와 같아야 한다) */
 const TABS = [
-  { id: "about", ko: "회사소개", en: "Company", href: "#top", sections: ["top", "sectors", "founder", "history", "patents"] },
-  { id: "studio", ko: "스튜디오", en: "Studio", href: "#works", sections: ["works", "team", "process"] },
-  { id: "xconda", ko: "엑스콘다", en: "XCONDA", href: "#lab", sections: ["lab", "pricing"] },
+  { id: "about", ko: "회사", en: "Company", href: "#top", sections: ["top", "sectors", "what", "founder", "history", "patents"] },
+  { id: "studio", ko: "작품", en: "Work", href: "#works", sections: ["works", "team", "process"] },
+  { id: "business", ko: "사업", en: "Services", href: "#business", sections: ["business", "pricing"] },
+  { id: "xconda", ko: "제작 기술", en: "Technology", href: "#lab", sections: ["lab"] },
+  { id: "news", ko: "소식", en: "News", href: "#news", sections: ["news", "media-kit"] },
   { id: "contact", ko: "문의", en: "Contact", href: "#contact", sections: ["faq", "contact"] },
 ];
 const OFFICIAL = "https://www.cuberry.kr/";
@@ -57,7 +59,7 @@ async function until(label, check, timeout = 5000) {
   }
 }
 const text = (node) => node?.textContent.replace(/\s+/g, " ").trim() ?? "";
-/** 탭 버튼은 숫자(01)와 이름이 붙어 있어(textContent 는 "01회사소개") 공백을 지우고 비교한다 */
+/** 탭 버튼은 숫자(01)와 이름이 붙어 있어(textContent 는 "01회사") 공백을 지우고 비교한다 */
 const flat = (value) => String(value ?? "").replace(/\s+/g, "");
 
 /** 랜딩을 실제로 띄운다. language·주소(hash 포함)·CMS 값만 바꿔 첫 화면을 재현한다. */
@@ -97,14 +99,14 @@ const hiddenPanels = (document) => panels(document).filter((node) => node.hasAtt
 const panelOf = (document, id) => document.getElementById(`panel-${id}`);
 const tabOf = (document, id) => document.getElementById(`tab-${id}`);
 
-console.log("\n[1] 기본 상태 — 회사소개 탭이 켜져 있고, 첫 화면은 히어로 그대로");
+console.log("\n[1] 기본 상태 — 회사 탭이 켜져 있고, 첫 화면은 히어로 그대로");
 {
   const dom = await renderLanding();
   const { document } = dom.window;
-  expect("탭 4개", tabs(document).map(text).map(flat), TABS.map((tab, index) => flat(`0${index + 1} ${tab.ko}`)));
+  expect("탭 6개", tabs(document).map(text).map(flat), TABS.map((tab, index) => flat(`0${index + 1} ${tab.ko}`)));
   expect("켜진 탭", selectedTab(document)?.getAttribute("data-tab"), "about");
   expect("보이는 패널", visiblePanels(document).map((node) => node.id), ["panel-about"]);
-  expect("감춘 패널", hiddenPanels(document).length, 3);
+  expect("감춘 패널", hiddenPanels(document).length, 5);
   expect("첫 화면에 히어로", Boolean(document.querySelector("#top h1")), true);
   // 데스크톱 상단 메뉴(첫 번째 nav)와 탭 이름이 같은 문구를 쓰는지 — 모바일 메뉴는 숫자가 붙는다.
   const headerNav = [...document.querySelector("header nav[aria-label]").querySelectorAll("a")].map(text);
@@ -117,11 +119,11 @@ console.log("\n[2] 탭 클릭 — 화면 전환 + 주소 해시 + aria-selected"
   const dom = await renderLanding();
   const { document } = dom.window;
   tabOf(document, "studio").click();
-  await until("스튜디오 탭", () => selectedTab(document)?.getAttribute("data-tab") === "studio");
+  await until("작품 탭", () => selectedTab(document)?.getAttribute("data-tab") === "studio");
   expect("보이는 패널", visiblePanels(document).map((node) => node.id), ["panel-studio"]);
   expect("주소 해시", dom.window.location.hash, "#works");
-  expect("회사소개 탭은 미선택", tabOf(document, "about").getAttribute("aria-selected"), "false");
-  expect("스튜디오 내용이 화면에", Boolean(document.querySelector("#works h2, #works h3, #works article")), true);
+  expect("회사 탭은 미선택", tabOf(document, "about").getAttribute("aria-selected"), "false");
+  expect("작품 내용이 화면에", Boolean(document.querySelector("#works h2, #works h3, #works article")), true);
 
   tabOf(document, "contact").click();
   await until("문의 탭", () => selectedTab(document)?.getAttribute("data-tab") === "contact");
@@ -132,7 +134,7 @@ console.log("\n[2] 탭 클릭 — 화면 전환 + 주소 해시 + aria-selected"
 }
 
 console.log("\n[3] 해시로 바로 열기 — 공유·북마크·새로고침");
-for (const [hash, id] of [["#works", "studio"], ["#lab", "xconda"], ["#contact", "contact"], ["#history", "about"]]) {
+for (const [hash, id] of [["#works", "studio"], ["#business", "business"], ["#lab", "xconda"], ["#news", "news"], ["#contact", "contact"], ["#history", "about"], ["#team", "studio"], ["#faq", "contact"]]) {
   const dom = await renderLanding({ hash });
   const { document } = dom.window;
   expect(`${hash} → ${id} 탭`, selectedTab(document)?.getAttribute("data-tab"), id);
@@ -144,14 +146,14 @@ console.log("\n[4] 상단 메뉴·본문 앵커 — 숨은 탭의 섹션이면 �
 {
   const dom = await renderLanding();
   const { document } = dom.window;
-  const menuLink = [...document.querySelectorAll('header nav[aria-label] a')].find((link) => text(link) === "엑스콘다");
-  expect("상단 메뉴에 엑스콘다", Boolean(menuLink), true);
+  const menuLink = [...document.querySelectorAll('header nav[aria-label] a')].find((link) => text(link) === "제작 기술");
+  expect("상단 메뉴에 제작 기술", Boolean(menuLink), true);
   const externalCtas = [...document.querySelectorAll('header a[href="https://www.xconda.ai/"]')];
   expect("데스크톱·모바일 XCONDA 시작 버튼", externalCtas.length, 2);
   expect("시작 버튼은 안전한 새 창으로 열기", externalCtas.every((link) => link.target === "_blank" && link.rel.includes("noopener") && link.rel.includes("noreferrer")), true);
-  expect("메뉴의 엑스콘다 탭은 사이트 내부 이동 유지", menuLink.getAttribute("href"), "#lab");
+  expect("메뉴의 제작 기술 탭은 사이트 내부 이동 유지", menuLink.getAttribute("href"), "#lab");
   menuLink.click();
-  await until("엑스콘다 탭", () => selectedTab(document)?.getAttribute("data-tab") === "xconda");
+  await until("제작 기술 탭", () => selectedTab(document)?.getAttribute("data-tab") === "xconda");
   expect("주소 해시", dom.window.location.hash, "#lab");
   dom.window.close();
 }
@@ -173,7 +175,7 @@ console.log("\n[5] 영어 화면 — 탭 이름도 영어");
   const { document } = dom.window;
   await until("영어 적용", () => document.documentElement.getAttribute("lang") === "en");
   expect("탭 이름", tabs(document).map(text).map(flat), TABS.map((tab, index) => flat(`0${index + 1} ${tab.en}`)));
-  expect("영어 화면에 한국어 탭 이름 없음", /회사소개|스튜디오|엑스콘다/.test(text(document.querySelector('[role="tablist"]'))), false);
+  expect("영어 화면에 한국어 탭 이름 없음", /회사|작품|사업|제작 기술|소식/.test(text(document.querySelector('[role="tablist"]'))), false);
   dom.window.close();
 }
 
@@ -185,7 +187,7 @@ console.log("\n[6] 키보드 — ←/→ 이동");
     .dispatchEvent(new dom.window.KeyboardEvent("keydown", { key, bubbles: true }));
   press("ArrowRight");
   await until("다음 탭", () => selectedTab(document)?.getAttribute("data-tab") === "studio");
-  expect("오른쪽 → 스튜디오", dom.window.location.hash, "#works");
+  expect("오른쪽 → 작품", dom.window.location.hash, "#works");
   expect("포커스도 함께 이동", document.activeElement?.id, "tab-studio");
   press("ArrowLeft");
   await until("이전 탭", () => selectedTab(document)?.getAttribute("data-tab") === "about");
@@ -199,11 +201,11 @@ console.log("\n[7] 내용은 DOM 에 남는다 — 검색엔진·CMS·기존 테
 {
   const dom = await renderLanding();
   const { document } = dom.window;
-  const sections = TABS.flatMap((tab) => tab.sections);
+  const sections = TABS.flatMap((tab) => tab.sections).filter((id) => id !== "media-kit");
   const missing = sections.filter((id) => !document.getElementById(id));
   expect("모든 섹션이 DOM 에 있음", missing, []);
   // 감춘 탭의 문구도 문서에는 남아 있어야 한다(크롤러·CMS 값 반영·기존 테스트).
-  expect("감춘 탭(엑스콘다)의 상품 섹션 존재", Boolean(document.querySelector("#pricing")), true);
+  expect("감춘 탭(사업)의 상품 섹션 존재", Boolean(document.querySelector("#pricing")), true);
   expect("감춘 탭(문의)의 FAQ 문구가 DOM 에 있음", text(document.querySelector("#faq")).includes("자주 묻는"), true);
   expect("패널은 내용을 지우지 않고 hidden 만 쓴다", hiddenPanels(document).every((node) => node.childElementCount > 0), true);
   dom.window.close();
@@ -218,16 +220,16 @@ console.log("\n[8] 접근성 배선");
   expect(
     "aria-controls ↔ 패널 id",
     tabs(document).map((tab) => tab.getAttribute("aria-controls")),
-    ["panel-about", "panel-studio", "panel-xconda", "panel-contact"],
+    ["panel-about", "panel-studio", "panel-business", "panel-xconda", "panel-news", "panel-contact"],
   );
   expect(
     "패널이 탭을 가리킴",
     panels(document).map((panel) => panel.getAttribute("aria-labelledby")),
-    ["tab-about", "tab-studio", "tab-xconda", "tab-contact"],
+    ["tab-about", "tab-studio", "tab-business", "tab-xconda", "tab-news", "tab-contact"],
   );
-  expect("선택된 탭만 tab 순서에 포함", tabs(document).map((tab) => tab.tabIndex), [0, -1, -1, -1]);
-  expect("숨은 패널은 hidden 속성으로", panels(document).map((panel) => panel.hasAttribute("hidden")), [false, true, true, true]);
-  expect("화면 낭독기용 현재 탭 안내", text(document.querySelector('[aria-live="polite"]')), "현재 탭: 회사소개");
+  expect("선택된 탭만 tab 순서에 포함", tabs(document).map((tab) => tab.tabIndex), [0, -1, -1, -1, -1, -1]);
+  expect("숨은 패널은 hidden 속성으로", panels(document).map((panel) => panel.hasAttribute("hidden")), [false, true, true, true, true, true]);
+  expect("화면 낭독기용 현재 탭 안내", text(document.querySelector('[aria-live="polite"]')), "현재 탭: 회사");
   dom.window.close();
 }
 

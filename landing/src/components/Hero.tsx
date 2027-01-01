@@ -54,10 +54,30 @@ export function Hero() {
             <Reveal delay={3}>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a
-                  href="#contact"
+                  href="#works"
                   className="rounded-[3px] bg-brand px-[22px] py-[15px] text-[15px] font-semibold text-[#140f00] transition-colors duration-200 hover:bg-brand-light"
                 >
-                  {t("프로젝트 상담하기")}
+                  {t("대표작 보기")}
+                </a>
+                <a
+                  href="#contact"
+                  className="rounded-[3px] border border-line-4 px-[22px] py-[15px] text-[15px] font-semibold text-paper transition-colors duration-200 hover:border-brand hover:text-brand"
+                >
+                  {t("제작 문의")}
+                </a>
+                <a
+                  href="#business"
+                  className="border-b border-line-3 py-0.5 text-sm text-paper transition-colors duration-200 hover:border-brand hover:text-brand"
+                >
+                  {t("교육·공공 협력 알아보기")}
+                </a>
+                <a
+                  href="https://www.xconda.ai/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border-b border-line-3 py-0.5 text-sm text-paper transition-colors duration-200 hover:border-brand hover:text-brand"
+                >
+                  {t("엑스콘다 사이트 열기")} ↗
                 </a>
                 <a
                   href={`mailto:${settings.email}?subject=${encodeURIComponent(t("IR · 취재 문의"))}`}

@@ -130,7 +130,7 @@ console.log("\n[i18n] A. 한국어 브라우저 → 한국어 화면");
 {
   const dom = await renderLanding({ language: "ko-KR" });
   const { document } = dom.window;
-  expect("내비 메뉴", navLabels(document).slice(0, 4), ["회사소개", "스튜디오", "엑스콘다", "문의"]);
+  expect("내비 메뉴", navLabels(document).slice(0, 6), ["회사", "작품", "사업", "제작 기술", "소식", "문의"]);
   expect("연혁 제목", text(document.querySelector("#history h2")), "연혁");
   expect("문의 폼 라벨", text(document.querySelector('#contact label span')), "문의 유형 *");
   expect("<html lang>", document.documentElement.getAttribute("lang"), "ko");
@@ -147,9 +147,9 @@ console.log("\n[i18n] B. 영어 브라우저 → 자동으로 영어 화면");
 {
   const dom = await renderLanding({ language: "en-US" });
   const { document } = dom.window;
-  expect("내비 메뉴", navLabels(document).slice(0, 4), ["Company", "Studio", "XCONDA", "Contact"]);
+  expect("내비 메뉴", navLabels(document).slice(0, 6), ["Company", "Work", "Services", "Technology", "News", "Contact"]);
   expect("히어로 상담 CTA", text(document.querySelector('#top a[href="#contact"]')), "Discuss a project");
-  expect("히어로 포트폴리오 CTA", text(document.querySelector('#top a[href="#works"]')), "Portfolio →");
+  expect("히어로 포트폴리오 CTA", text(document.querySelector('#top a[href="#works"]')), "View our work");
   // 포트폴리오는 작품중심(기본) · 광고 · 기타 3분류 — 전체 탭은 없다(2026-10-29 대표님 지시).
   const portfolioTabs = [...document.querySelectorAll("#works [data-portfolio-tab]")];
   expect("포트폴리오 3분류", portfolioTabs.map((node) => text(node.querySelector("span span"))), ["Original works", "Commercial", "Other"]);
@@ -181,7 +181,7 @@ console.log("\n[i18n] B. 영어 브라우저 → 자동으로 영어 화면");
   expect("문의 폼 라벨", text(document.querySelector('#contact label span')), "Inquiry type *");
   expect("푸터 법인 정보", footerLine(document, "CEO"), "CUBEBERRY Inc. · CEO Lee Jin-seo");
   expect("<html lang>", document.documentElement.getAttribute("lang"), "en");
-  expect("제목", document.title, "CUBEBERRY | Direct AI video the broadcast way.");
+  expect("제목", document.title, "CUBEBERRY | AI dramas and brand films by broadcast professionals");
   expect("EN 버튼이 선택됨", toggle(document)?.querySelector('[lang="en"]')?.getAttribute("aria-pressed"), "true");
   expect("번역되지 않은 한국어가 없음", leftoverKorean(document), []);
   expect("주소에는 아직 언어 파라미터가 없음", dom.window.location.search, "");
@@ -199,9 +199,9 @@ console.log("\n[i18n] C. KO/EN 토글 → 화면·언어 속성·주소·저장�
   const en = toggle(document).querySelector('[lang="en"]');
   en.click();
   await until("영어 전환", () => text(document.querySelector("#history h2")) === "Milestones");
-  expect("내비 메뉴", navLabels(document).slice(0, 2), ["Company", "Studio"]);
+  expect("내비 메뉴", navLabels(document).slice(0, 2), ["Company", "Work"]);
   expect("<html lang>", document.documentElement.getAttribute("lang"), "en");
-  expect("제목", document.title, "CUBEBERRY | Direct AI video the broadcast way.");
+  expect("제목", document.title, "CUBEBERRY | AI dramas and brand films by broadcast professionals");
   expect("주소에 ?lang=en", dom.window.location.search, "?lang=en");
   expect("선택 저장", dom.window.localStorage.getItem("cuberry:lang"), "en");
   expect("영어 화면에 한국어 없음", leftoverKorean(document), []);
@@ -225,7 +225,7 @@ console.log("\n[i18n] C. KO/EN 토글 → 화면·언어 속성·주소·저장�
 console.log("\n[i18n] D. 우선순위 — 주소 > 저장값 > 브라우저 언어");
 {
   const stored = await renderLanding({ language: "en-US", stored: "ko" });
-  expect("저장된 한국어가 브라우저(영어)보다 우선", navLabels(stored.window.document)[0], "회사소개");
+  expect("저장된 한국어가 브라우저(영어)보다 우선", navLabels(stored.window.document)[0], "회사");
   stored.window.close();
 
   const query = await renderLanding({ language: "ko-KR", stored: "ko", search: "?lang=en" });
@@ -235,7 +235,7 @@ console.log("\n[i18n] D. 우선순위 — 주소 > 저장값 > 브라우저 언�
   query.window.close();
 
   const short = await renderLanding({ language: "en", search: "?lang=ko" });
-  expect("?lang=ko 는 영어 브라우저에서도 한국어", navLabels(short.window.document)[0], "회사소개");
+  expect("?lang=ko 는 영어 브라우저에서도 한국어", navLabels(short.window.document)[0], "회사");
   short.window.close();
 }
 

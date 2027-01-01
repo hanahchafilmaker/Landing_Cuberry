@@ -137,6 +137,13 @@ const server = createServer(async (req, res) => {
       serveClientFile(req, res, path.join(ROOT, "admin-v2", "index.html"));
       return;
     }
+    if (url.pathname === "/privacy" || url.pathname === "/terms") {
+      // 법적 고지 직접 주소 — 본문은 랜딩 모달(#privacy · #terms)에서 연다.
+      const target = `/${url.search || ""}${url.pathname === "/privacy" ? "#privacy" : "#terms"}`;
+      res.writeHead(302, { Location: target, ...SECURITY_HEADERS });
+      res.end();
+      return;
+    }
     if (url.pathname === "/cms-bridge.js") {
       serveClientFile(req, res, path.join(ROOT, "cms-bridge.js"));
       return;

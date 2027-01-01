@@ -8,7 +8,7 @@ import { useI18n } from "@/i18n/LanguageContext";
 import { LangToggle } from "@/components/LangToggle";
 
 /**
- * E안 헤더 — 얇은 1px 아래 구분선, 워드마크, 한글 메뉴 4개,
+ * E안 헤더 — 얇은 1px 아래 구분선, 워드마크, 한글 메뉴 6개,
  * 오른쪽 gold 테두리 XCONDA 버튼. 모바일만 MENU 토글을 쓴다.
  */
 export function Nav() {
@@ -44,7 +44,7 @@ export function Nav() {
           <Logo brand={settings.brand} className="text-[19px]" />
         </a>
 
-        <nav aria-label={t("주 메뉴")} className="hidden items-center gap-6 text-sm lg:flex">
+        <nav aria-label={t("주 메뉴")} className="hidden items-center gap-5 text-sm lg:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -94,7 +94,7 @@ export function Nav() {
         inert={!open}
         className={cn(
           "overflow-hidden transition-all duration-300 lg:hidden",
-          open ? "max-h-[420px] opacity-100" : "pointer-events-none max-h-0 opacity-0",
+          open ? "max-h-[560px] opacity-100" : "pointer-events-none max-h-0 opacity-0",
         )}
       >
         <nav aria-label={t("모바일 메뉴")} className="mx-auto max-w-[1280px] px-[clamp(16px,4vw,40px)] pb-4">

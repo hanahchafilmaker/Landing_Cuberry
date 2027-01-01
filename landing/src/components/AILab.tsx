@@ -1,6 +1,6 @@
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
-import { labChips } from "@/data/content";
+import { labChips, techTools } from "@/data/content";
 import { T, useI18n } from "@/i18n/LanguageContext";
 
 const cutLabels = [
@@ -49,8 +49,43 @@ export function AILab() {
         <SectionHeading
           label="02 · PLATFORM · XCONDA"
           title={<T text={"AI를 단순 생성 버튼으로\n쓰지 않습니다"} />}
-          desc={t("기획·공간·캐릭터·동선·편집을 하나의 제작 흐름으로 연결해, 결과를 예측하고 수정할 수 있게 설계합니다. XCONDA는 큐브베리의 올인원 AI 영상 제작 플랫폼으로, 14개 이상의 AI 모델을 하나의 흐름으로 연결합니다.")}
+          desc={t("같은 방에서 대화하는 두 사람을 번갈아 보여 줄 때, 창문의 위치와 서로를 보는 방향은 이어져야 합니다. 큐브베리는 이런 장면을 설계하기 위해 영상 제작 도구 엑스콘다를 개발합니다.")}
         />
+
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {techTools.map((tool, i) => (
+            <Reveal
+              key={tool.name}
+              delay={i + 1}
+              className="flex h-full flex-col gap-2 rounded-[4px] border border-line bg-ink-3 p-6"
+            >
+              <h3 className="m-0 text-lg font-semibold tracking-[-0.01em] text-paper">
+                {tool.name}
+              </h3>
+              <p className="m-0 text-sm leading-relaxed text-mute">{t(tool.desc)}</p>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href="https://www.xconda.ai/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-[3px] bg-brand px-5 py-3 text-sm font-semibold text-[#140f00] transition-colors hover:bg-brand-light"
+          >
+            {t("엑스콘다 사이트 열기")} ↗
+          </a>
+          <a
+            href="https://hub.xconda.ai/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-b border-line-3 py-0.5 text-sm text-paper transition-colors hover:border-brand hover:text-brand"
+          >
+            {t("허브 가이드 보기")} ↗
+          </a>
+          <span className="text-sm text-faint">{t("가이드는 hub.xconda.ai에서 확인하세요")}</span>
+        </div>
 
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
           <Reveal className="flex flex-col gap-3">
