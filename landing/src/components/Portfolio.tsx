@@ -10,6 +10,7 @@ import { PORTFOLIO_TABS, chipMatchesCmsWork, isAiWork, tabForCmsWork, tabForDriv
 import { mergeDuplicateWorks } from "@/cms/dedupe";
 import { curatedThumbnail } from "@/cms/curated";
 import type { PortfolioCard } from "@/cms/map";
+import { workPageFor, workPages } from "@/data/work-pages";
 import { T, useI18n } from "@/i18n/LanguageContext";
 
 type Tab = PortfolioTab;
@@ -50,11 +51,19 @@ function durationLabel(ms: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
+/** 소개 쪽이 있는 작품은 제목을 그 쪽으로 연결한다. */
+function WorkTitle({ title }: { title: string }) {
+  const { t } = useI18n();
+  const page = workPageFor(title);
+  if (!page) return <>{t(title)}</>;
+  return <a href={`works/${page.slug}/`} className="text-inherit no-underline transition-colors hover:text-brand">{t(title)}</a>;
+}
+
 /** 일반 작품은 어드민에서, 드라이브 작품은 폴더 분류·중복 병합을 거쳐 가져온다. */
 export function Portfolio() {
   const { works } = useContent();
   const drive = useDrivePortfolio();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [tab, setTab] = useState<Tab>(tabFromHash);
   const [chip, setChip] = useState<string>(ALL_CHIP);
   const [query, setQuery] = useState("");
@@ -353,7 +362,7 @@ export function Portfolio() {
                 {/* 제목은 두 줄 고정 — 카드마다 높이가 달라지지 않게 한다. */}
                 <div className="flex flex-1 flex-col gap-1.5 px-4 py-3.5">
                   <h3 className="m-0 line-clamp-2 min-h-[2.6em] text-[15px] font-semibold leading-snug tracking-[-0.01em] text-paper">
-                    {t(card.title)}
+                    <WorkTitle title={card.title} />
                   </h3>
                   {card.description && (
                     <p className="m-0 line-clamp-2 text-[12.5px] leading-relaxed text-mute">{t(card.description)}</p>
@@ -388,6 +397,20 @@ export function Portfolio() {
         {drive.status === "loading" && <p role="status" className="mt-8 text-sm text-mute">{t("드라이브 영상 목록을 불러오는 중입니다.")}</p>}
         {/* Drive 가 죽어도 어드민 작품은 남으므로, 안내는 카드 유무와 상관없이 보여준다. */}
         {(drive.status === "unconfigured" || drive.status === "unavailable") && <p role="status" className="mt-8 text-sm text-mute">{t("드라이브 영상 목록을 불러올 수 없습니다.")}</p>}
+
+        {/* 작품마다 있는 소개 쪽. 카드는 어드민·드라이브가 정하지만 이 목록은 늘 HTML 에 들어 있어 검색 로봇이 따라갈 수 있다. */}
+        <nav aria-label={t("작품별 소개")} data-work-pages className="mt-14 border-t border-line pt-8">
+          <h3 className="m-0 text-lg font-semibold tracking-[-0.01em] text-paper">{t("작품별 소개")}</h3>
+          <div className="mt-4 grid gap-x-8 sm:grid-cols-2">
+            {workPages.map((page) => (
+              <a key={page.slug} href={`works/${page.slug}/`} className="flex min-h-11 items-center justify-between gap-4 border-b border-line py-3 text-sm text-body no-underline transition-colors hover:text-brand">
+                <span>{page.title[lang === "en" ? 1 : 0]}</span>
+                <span className="shrink-0 font-mono text-[11px] text-faint">{page.type[lang === "en" ? 1 : 0]} · {page.year}</span>
+              </a>
+            ))}
+          </div>
+          <a href="works/" className="mt-4 inline-flex min-h-11 items-center text-sm text-paper underline-offset-4 hover:text-brand">{t("작품 전체 목록")} →</a>
+        </nav>
 
         <Dialog.Root open={Boolean(selected)} onOpenChange={(open) => { if (!open) setSelectedKey(null); }}>
           {selected && (
@@ -430,7 +453,10 @@ export function Portfolio() {
                     ))}
                   </div>
                 )}
-                <div className="flex justify-end px-4 py-3 sm:px-5">
+                <div className="flex flex-wrap justify-between gap-3 px-4 py-3 sm:px-5">
+                  {workPageFor(selected.title) ? (
+                    <a href={`works/${workPageFor(selected.title)?.slug}/`} className="text-xs text-brand underline underline-offset-4">{t("작품 소개 보기")} →</a>
+                  ) : <span />}
                   <a href={selected.variants[selectedVariant]?.viewUrl} target="_blank" rel="noreferrer" className="text-xs text-mute underline underline-offset-4 hover:text-brand">{t("Google Drive에서 영상 열기")} ↗</a>
                 </div>
               </Dialog.Content>

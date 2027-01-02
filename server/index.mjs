@@ -14,7 +14,7 @@ import { adminAccount, hashPassword, purgeExpiredSessions, verifyPassword } from
 import { cronSecret } from "./lib/backup.mjs";
 import { isVerificationFile } from "../scripts/site-verification.mjs";
 import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 
@@ -102,6 +102,8 @@ const server = createServer(async (req, res) => {
     for (const [key, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(key, value);
     res.__encoding = negotiateEncoding(req);
     const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+    // 이 서버의 임시 주소(…onrender.com)에서 열린 화면은 공식 주소와 내용이 같으므로 색인하지 않게 한다.
+    if (/\.onrender\.com$/i.test(url.hostname)) res.setHeader("X-Robots-Tag", "noindex");
     if (url.pathname.startsWith("/api/")) {
       const origin = normalizeOrigin(req.headers.origin);
       applyCors(req, res);
@@ -137,26 +139,31 @@ const server = createServer(async (req, res) => {
       serveClientFile(req, res, path.join(ROOT, "admin-v2", "index.html"));
       return;
     }
-    if (url.pathname === "/privacy" || url.pathname === "/terms") {
-      // 법적 고지 직접 주소 — 본문은 랜딩 모달(#privacy · #terms)에서 연다.
-      const target = `/${url.search || ""}${url.pathname === "/privacy" ? "#privacy" : "#terms"}`;
-      res.writeHead(302, { Location: target, ...SECURITY_HEADERS });
-      res.end();
-      return;
-    }
     if (url.pathname === "/cms-bridge.js") {
       serveClientFile(req, res, path.join(ROOT, "cms-bridge.js"));
       return;
     }
-    if (/^\/(en|kr)(\/index\.html)?\/?$/.test(url.pathname)) {
-      // 언어 진입용 별칭 페이지 — /en/ → /?lang=en, /kr/ → /?lang=ko 로 넘긴다.
-      // 실제 화면은 / 하나로 관리하므로 언어별 중복 페이지를 만들지 않는다(docs/domain-setup.md).
-      // GitHub Pages 는 같은 파일을 디렉터리 index 로 그대로 서빙한다.
-      const langDir = url.pathname.startsWith("/kr") ? "kr" : "en";
-      serveClientFile(req, res, path.join(ROOT, langDir, "index.html"));
+    if (/^\/(en|kr|works|news|press|company|faq|privacy|terms|assets)(\/|$)/.test(url.pathname)) {
+      // 글마다 자기 주소가 있는 쪽(scripts/build-pages.mjs 가 만든 정적 파일)과 그 그림·글꼴.
+      // GitHub Pages 처럼 폴더 주소는 index.html 을 내려주고, 끝의 / 가 빠진 주소는 붙여서 보낸다.
+      const file = safeFile(url.pathname, ROOT);
+      if (!file) {
+        res.writeHead(403);
+        res.end("Forbidden");
+        return;
+      }
+      const isFolder = existsSync(file) && statSync(file).isDirectory();
+      if (isFolder && !url.pathname.endsWith("/")) {
+        res.writeHead(301, { Location: `${url.pathname}/${url.search || ""}` });
+        res.end();
+        return;
+      }
+      const target = isFolder ? path.join(file, "index.html") : file;
+      if (existsSync(target)) serveFile(req, res, target);
+      else serveFile(req, res, path.join(ROOT, "404.html"), { status: 404 });
       return;
     }
-    if (["/robots.txt", "/sitemap.xml", "/llms.txt"].includes(url.pathname)) {
+    if (["/robots.txt", "/sitemap.xml", "/feed.xml", "/llms.txt"].includes(url.pathname)) {
       // 저장소 루트의 정적 파일을 그대로 서빙한다(GitHub Pages 도 같은 파일을 본다).
       serveFile(req, res, path.join(ROOT, url.pathname.slice(1)));
       return;

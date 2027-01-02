@@ -1,0 +1,269 @@
+[
+  {
+    "slug": "iel-in-wonderland",
+    "title": ["이상한 나라의 이엘", "Iel in Wonderland"],
+    "type": ["판타지 어드벤처", "Fantasy adventure"],
+    "year": "2026",
+    "role": ["공동 제작", "Co-production"],
+    "credit": ["큐브베리 × CLAY PICTURES · KOCCA 콘텐츠랩", "CUBEBERRY × CLAY PICTURES · KOCCA Content Lab"],
+    "desc": ["손목시계 주위를 맴도는 비눗방울 일곱 개. 방울이 터질 때마다 기억을 하나씩 잃는 이엘은 모든 기억을 지키고 집에 돌아갈 수 있을까요?", "Seven bubbles orbit Iel’s watch. Each burst erases a memory. Can she make it home with all seven intact?"],
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=t_m-SQ86fA4",
+      "length": "02:02"
+    },
+    "card": {
+      "src": "el.webp",
+      "w": 620,
+      "h": 376
+    },
+    "images": [
+      {
+        "src": "6.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "src": "5.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "src": "7.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "src": "4.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "src": "8.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ],
+    "news": ["kocca-ai-web-drama-showcase"],
+    "press": ["ppss-ai-drama-premiere", "ppss-ai-drama-announcement"]
+  },
+  {
+    "slug": "korean-war-mobile-trauma-center",
+    "title": ["〈한국전쟁 이동외상센터〉", "Korean War Mobile Trauma Center"],
+    "type": ["KBS 특집 다큐멘터리", "KBS documentary special"],
+    "year": "2025",
+    "role": ["AI 영상 파트 제작", "AI sequences"],
+    "credit": ["KBS 방영 · 2025.06", "Broadcast on KBS · Jun 2025"],
+    "desc": ["한국전쟁 당시의 이동외상센터를 다룬 KBS 6·25 특집 다큐멘터리입니다. 방송에 삽입된 AI 영상 부분을 제작해 전달했습니다.", "For a KBS special about a mobile trauma centre during the Korean War, CUBEBERRY created and delivered the AI sequences used within the documentary."],
+    "card": {
+      "src": "kwar.webp",
+      "w": 620,
+      "h": 349
+    },
+    "images": [
+      {
+        "src": "kwar.webp",
+        "w": 620,
+        "h": 349
+      }
+    ],
+    "news": [],
+    "press": ["danbinews-media-ax"]
+  },
+  {
+    "slug": "mokguryeong-police-post",
+    "title": ["목구령 포도청", "Mokguryeong Police Post"],
+    "type": ["조선 요괴 코믹 수사극", "Period mystery comedy"],
+    "year": "2026",
+    "role": ["공동 제작", "Co-production"],
+    "credit": ["큐브베리 × 풍년전파상 · KOCCA 콘텐츠랩", "CUBEBERRY × Pungnyeon Jeonpasang · KOCCA Content Lab"],
+    "desc": ["사람들이 하나둘 사라지는 고갯길. 요괴를 잡으러 온 포졸들은 정작 새로 온 신참을 의심하기 시작합니다.", "Travellers vanish on a mountain pass. A squad of constables arrives to hunt monsters, only to grow suspicious of their own new recruit."],
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=612yeLl6mlY",
+      "length": "02:26"
+    },
+    "card": {
+      "src": "w50.webp",
+      "w": 1280,
+      "h": 720
+    },
+    "images": [
+      {
+        "src": "w50.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "src": "w51.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "src": "w52.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "src": "w53.webp",
+        "w": 1280,
+        "h": 720
+      }
+    ],
+    "news": ["kocca-ai-web-drama-showcase"],
+    "press": ["ppss-ai-drama-premiere", "ppss-ai-drama-announcement"]
+  },
+  {
+    "slug": "division-0",
+    "title": ["DIVISION 0", "DIVISION 0"],
+    "type": ["오컬트 액션 스릴러", "Supernatural action thriller"],
+    "year": "2026",
+    "role": ["공동 제작", "Co-production"],
+    "credit": ["큐브베리 × SEQUENCE ONE · KOCCA 콘텐츠랩", "CUBEBERRY × SEQUENCE ONE · KOCCA Content Lab"],
+    "desc": ["벽의 균열 속으로 사람들이 사라집니다. 기록에 없는 네 명의 요원이 그 뒤를 쫓습니다.", "People are vanishing into cracks in the walls. Four agents from a unit that officially does not exist follow them in."],
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=ymSWZtsO8X8",
+      "length": "02:12"
+    },
+    "card": {
+      "src": "w60.webp",
+      "w": 1600,
+      "h": 885
+    },
+    "images": [
+      {
+        "src": "w60.webp",
+        "w": 1600,
+        "h": 885
+      },
+      {
+        "src": "w61.webp",
+        "w": 1600,
+        "h": 894
+      },
+      {
+        "src": "w62.webp",
+        "w": 1600,
+        "h": 893
+      },
+      {
+        "src": "w63.webp",
+        "w": 1600,
+        "h": 884
+      }
+    ],
+    "news": ["kocca-ai-web-drama-showcase"],
+    "press": ["ppss-ai-drama-premiere", "ppss-ai-drama-announcement"]
+  },
+  {
+    "slug": "cold-sight",
+    "title": ["COLD SIGHT", "COLD SIGHT"],
+    "type": ["생존 스릴러", "Survival thriller"],
+    "year": "2026",
+    "role": ["공동 제작", "Co-production"],
+    "credit": ["큐브베리 × 스튜디오 달감 · KOCCA 콘텐츠랩", "CUBEBERRY × Studio Dalgam · KOCCA Content Lab"],
+    "desc": ["도시가 불탄 뒤 눈보라에 갇힌 연구 기지. 생존자들은 누구를 살릴지 손을 들어 결정합니다.", "A snowbound research base is still lit after the city burns. Its survivors must vote on who will live."],
+    "trailer": {
+      "url": "https://www.youtube.com/watch?v=6XxP5FES4J8",
+      "length": "02:03"
+    },
+    "card": {
+      "src": "w80.webp",
+      "w": 1600,
+      "h": 900
+    },
+    "images": [
+      {
+        "src": "w80.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "src": "w81.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "src": "w82.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "src": "w83.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ],
+    "news": ["kocca-ai-web-drama-showcase"],
+    "press": ["ppss-ai-drama-premiere", "ppss-ai-drama-announcement"]
+  },
+  {
+    "slug": "tv-fairy-tale-happy-world",
+    "title": ["〈TV동화 행복한 세상〉", "TV Fairy Tale: A Happy World"],
+    "type": ["AI 애니메이션", "AI animation"],
+    "year": "2025",
+    "role": ["애니메이션 제작", "Animation production"],
+    "credit": ["광주정보문화산업진흥원 지원 · 2025", "Supported by GICON, Gwangju · 2025"],
+    "desc": ["추억의 〈TV동화 행복한 세상〉을 AI 애니메이션으로 다시 그린 작품입니다. 광주정보문화산업진흥원의 지원을 받아 제작을 마쳤습니다.", "The beloved TV fairy tale series, redrawn as an AI animation. Completed with support from the Gwangju Information & Culture Industry Promotion Agency."],
+    "card": {
+      "src": "tvfairy.webp",
+      "w": 620,
+      "h": 349
+    },
+    "images": [
+      {
+        "src": "tvfairy.webp",
+        "w": 620,
+        "h": 349
+      }
+    ],
+    "news": [],
+    "press": []
+  },
+  {
+    "slug": "sacred-relics",
+    "title": ["〈성물〉", "Sacred Relics"],
+    "type": ["KBS 대기획 4부작 다큐멘터리", "KBS four-part documentary"],
+    "year": "2026",
+    "role": ["AI 영상 파트 제작", "AI sequences"],
+    "credit": ["KBS 방영 · 2026.03", "Broadcast on KBS · Mar 2026"],
+    "desc": ["KBS 공사창립 대기획으로 방영된 4부작 다큐멘터리입니다. 큐브베리는 방송에 들어간 AI 영상 부분을 제작했습니다.", "A four-part documentary aired as a KBS foundation-anniversary special. CUBEBERRY produced the AI sequences used in the programme."],
+    "news": [],
+    "press": [],
+    "hub": {
+      "url": "https://hub.xconda.ai/post/kbs-documentary-seongmul-xconda/",
+      "title": ["KBS 〈성물〉 제작 이야기 (XCONDA 허브)", "Behind KBS Sacred Relics (XCONDA Hub)"]
+    }
+  },
+  {
+    "slug": "hometown-legends-gumiho",
+    "title": ["〈전설의 고향: 구미호〉", "Hometown Legends: Gumiho"],
+    "type": ["KBS1 어린이날 특집 · AI 애니메이션", "KBS1 Children’s Day special · AI animation"],
+    "year": "2025",
+    "role": ["기획 · 제작", "Development & production"],
+    "credit": ["KBS1 방영 · 2025.05", "Broadcast on KBS1 · May 2025"],
+    "desc": ["KBS1 어린이날 특집으로 방영된 AI 애니메이션입니다. K-호러의 원조가 된 설화를 AI로 재해석했습니다. 〈전설의 고향〉 리부트는 현재 기획개발 중입니다.", "An AI animation aired in KBS1’s Children’s Day special — the classic K-horror folktale reimagined with AI. A Hometown Legends reboot is in development."],
+    "news": [],
+    "press": ["sportskhan-gumiho", "ilovecharacter-ceo-interview", "slist-gumiho"]
+  },
+  {
+    "slug": "kdpa-ai-training",
+    "title": ["한국드라마제작사협회 AI 실무 교육 1기", "Korea Drama Producers Assoc. AI training, Cohort 1"],
+    "type": ["교육 · 현업 PD 33명", "Training · 33 working PDs"],
+    "year": "2026",
+    "role": ["AI 실무 교육", "Hands-on AI training"],
+    "credit": ["한국드라마제작사협회 · 2026.12", "Korea Drama Producers Assoc. · Dec 2026"],
+    "desc": ["현업 PD 33명과 함께 ‘촬영 전 화면 기준 설계’ 4단계 제작 순서를 XCONDA로 실습한 AI 실무 교육입니다.", "Hands-on training with 33 working producers — practising the four-step “design the frame before shooting” workflow on XCONDA."],
+    "news": ["kdpa-ai-training-cohort-1"],
+    "press": []
+  },
+  {
+    "slug": "kocca-content-lab",
+    "title": ["KOCCA 뉴미디어 신기술 콘텐츠랩", "KOCCA New Media & Technology Content Lab"],
+    "type": ["공공 사업 · 운영기관", "Public programme · operator"],
+    "year": "2026",
+    "role": ["운영기관 · 제작", "Operator · production"],
+    "credit": ["한국콘텐츠진흥원 · 2026", "KOCCA · 2026"],
+    "desc": ["2026년 3월 한국콘텐츠진흥원 뉴미디어 신기술 콘텐츠랩 운영기관으로 선정되어 AI 웹드라마 4편을 제작했습니다. 같은 해 11월 27일 국내 쇼케이스에는 140여 명이 참석했습니다.", "Selected in March 2026 as an operator of KOCCA’s New Media & Technology Content Lab, CUBEBERRY produced four AI web dramas. Around 140 people attended the domestic showcase on 27 November 2026."],
+    "news": ["kocca-ai-web-drama-showcase"],
+    "press": ["ppss-ai-drama-premiere"]
+  }
+]

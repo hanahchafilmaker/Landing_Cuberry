@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { cn } from "@/utils/cn";
+import { useI18n } from "@/i18n/LanguageContext";
 
 interface SmartImageProps {
   src?: string;
@@ -24,6 +25,7 @@ export function SmartImage({
   objectPosition,
   fit = "cover",
 }: SmartImageProps) {
+  const { asset } = useI18n();
   // 어드민에서 주소를 바꾸면 src 가 달라지므로, "실패한 주소"를 기억해 새 주소는 다시 시도한다.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [failedFallback, setFailedFallback] = useState<string | null>(null);
@@ -58,7 +60,7 @@ export function SmartImage({
 
   return (
     <img
-      src={activeSrc}
+      src={asset(activeSrc)}
       alt={alt}
       loading="lazy"
       decoding="async"

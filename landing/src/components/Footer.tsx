@@ -68,6 +68,11 @@ export function Footer() {
         >
           {t("XCONDA 허브 ↗")}
         </a>
+        {[["company/", "회사 소개"], ["works/", "작품"], ["news/", "소식"], ["faq/", "자주 묻는 질문"]].map(([href, label]) => (
+          <a key={href} href={href} className="text-body no-underline transition-colors hover:text-paper">
+            {t(label)}
+          </a>
+        ))}
         <a href="#privacy" className="text-body no-underline transition-colors hover:text-paper">
           {t("개인정보처리방침")}
         </a>
@@ -82,7 +87,7 @@ export function Footer() {
       <div className="shell flex flex-col items-start justify-between gap-3 border-t border-line py-6 font-mono text-[11px] text-faint sm:flex-row sm:items-center">
         <span>
           {t("© {year} {brand} · {brandKo} — Imagine Speaks, AI Completes.", {
-            year: String(new Date().getFullYear()),
+            year: String(typeof window === "undefined" ? 2027 : new Date().getFullYear()),
             brand: settings.brand,
             brandKo: t(settings.brandKo),
           })}

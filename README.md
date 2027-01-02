@@ -276,14 +276,14 @@ ADMIN_ALLOWED_ORIGINS=https://cuberry.com
 - **경로 보호** — `/images/…`, `/uploads/…` 는 인코딩된 `..` 세그먼트(`%2e%2e%2f`)와 형제 폴더 접근을 모두 거부합니다.
 - **세션 정리** — 만료 세션을 기동 시와 매시간 정리합니다.
 - **검색/공유** — 루트에 `robots.txt`·`sitemap.xml` 이 있고, 랜딩에는 OG·Twitter 카드·canonical·`robots` 메타(`max-image-preview:large`)·`images/og-cover.jpg`(1200×630) 가 들어 있습니다. 링크를 메신저에 붙이면 제목·설명·이미지가 함께 표시됩니다.
-  주소는 **국문 `/`** · **영문 `/?lang=en`** 두 개가 정본이고, 사이트맵·`hreflang`·`canonical` 이 모두 이 규칙을 따릅니다.
+  주소는 국문 `/…` · 영문 `/en/…` 이 짝을 이루고, 작품·공지·언론 보도마다 자기 주소가 있습니다. 쪽·사이트맵·RSS·`robots.txt`·`llms.txt` 는
+  빌드(`scripts/build-pages.mjs`)가 만들므로 직접 고치지 않습니다. 글을 더하는 방법은 **`docs/pages-guide.md`** 를 보세요.
   검색엔진용 구조화 데이터는 **회사(Organization) + 빌드가 생성하는 `@graph`** 두 블록입니다 —
   사이트(WebSite)·사업장(ItemList)·제작 상품(OfferCatalog)·FAQ(FAQPage) 를 `landing/src/seo/structured-data.ts` 가
   `content.ts` 값으로 만들어 붙이므로, 화면 가격·FAQ 문구를 고치면 검색엔진이 읽는 값도 같은 빌드에서 함께 바뀝니다.
   `sitemap.xml` 에는 대표 이미지(`image:image`), `robots.txt` 에는 저장소가 GitHub Pages 로 그대로 배포되어 함께 열리는
   소스·문서 경로(`/landing/`·`/docs/`·`/test/` …) 차단이 들어 있습니다. 점검은 `npm run test:seo`,
   남은 작업(검색엔진 등록·사이트맵 제출 등)은 **`docs/seo.md`** 에 정리되어 있습니다.
-  언어를 바꾸면 `LanguageContext` 의 `syncCanonical` 이 `canonical`·`og:url`·`og:locale` 을 그 주소에 맞춰 갱신하므로, 영문 화면이 국문 정본으로 흡수되어 색인에서 빠지는 일이 없습니다.
 
 **2) 브라우저 쪽** — 운영 서버 주소는 이미 소스에 커밋되어 있습니다(`BAKED_API_ORIGIN`).
 `https://hanahchafilmaker.github.io/Landing_Cuberry/admin/` 를 열면 **주소를 입력하지 않아도** 로그인 화면이 그 서버에 연결됩니다.
@@ -513,20 +513,19 @@ npm run typecheck      # TypeScript 검사
 
 ## 한영 자동 번역 (KO · EN)
 
-랜딩은 **한국어와 영어를 자동으로 전환**합니다. 번역 API 키도, 네트워크 호출도 필요 없습니다 —
+랜딩은 **한국어(`/`)와 영어(`/en/`) 주소가 따로** 있습니다. 번역 API 키도, 네트워크 호출도 필요 없습니다 —
 번역문은 `landing/src/i18n/messages.ts` 사전에 들어 있고, 화면의 한국어 문구가 이 사전을 거쳐 영어로 바뀝니다.
 
 **언어가 정해지는 순서**
 
 | 순서 | 기준 | 예 |
 | --- | --- | --- |
-| 1 | 주소의 `?lang=` | `https://…/?lang=en` — 영어 화면 링크를 그대로 공유 |
-| 2 | 방문자가 고른 값 | 헤더의 **KO / EN** 버튼 → `localStorage("cuberry:lang")` 에 저장 |
-| 3 | 브라우저 언어 | 영어권 브라우저로 처음 오면 영어 화면 (`navigator.languages`) |
-| 4 | 기본값 | 한국어 |
+| 1 | 주소 | `https://www.cuberry.kr/` 는 한국어, `https://www.cuberry.kr/en/` 은 영어 |
+| 2 | 방문자가 고른 값 | 헤더의 **KO / EN** → `localStorage("cuberry:lang")` 에 저장. EN 을 골랐던 방문자가 `/` 로 오면 `/en/` 으로 옮김 |
+| 3 | 예전 주소 | `/?lang=en` 으로 들어오면 `/en/` 으로 옮김 (이미 공유된 링크를 위해 유지) |
 
-- 방문자가 직접 고른 언어는 자동 감지보다 우선하고 다음 방문에도 유지됩니다.
-- 전환하면 `<html lang>`·`<title>`·`<meta name="description">` 까지 함께 바뀌고, 주소에 `?lang=` 이 붙습니다(새로고침 없음).
+- 브라우저 언어만 보고 화면을 바꾸지 않습니다. 검색 로봇도 영어 환경으로 접속하므로, 자동으로 바꾸면 국문 첫 화면이 색인에서 빠질 수 있습니다.
+  영어 브라우저로 `/` 에 오면 "View in English" 안내만 보여 줍니다.
 - 푸터의 국문 브랜드 표기(`큐브베리`)처럼 **일부러 한국어로 남기는 문구**는 사전의 `koOnly` 에 있습니다.
 
 **어드민에서 저장한 값도 번역됩니다**
@@ -544,25 +543,22 @@ npm run typecheck      # TypeScript 검사
 
 ```bash
 npm test                # 빠진 번역이 있으면 여기서 바로 실패합니다 (사전 커버리지 검사)
-npm run test:i18n       # 실제 브라우저 동작(자동 감지·토글·CMS 번역)을 jsdom 으로 확인
-npm run build:landing   # 루트 index.html 갱신 (결과물을 커밋)
+npm run test:i18n       # 실제 브라우저 동작(주소별 언어·KO/EN 링크·CMS 번역)을 jsdom 으로 확인
+npm run build:landing   # 루트 index.html·en/index.html 과 글마다의 쪽 갱신 (결과물을 커밋)
 ```
 
 | 파일 | 역할 |
 | --- | --- |
 | `landing/src/i18n/messages.ts` | ko → en 사전 · 숫자 변환 규칙 · 언어별 제목/설명 · `koOnly`(번역하지 않는 문구) |
-| `landing/src/i18n/translate.ts` | 순수 변환 로직 — `translate()` · 자동 감지(`resolveLanguage`) · 저장값/주소 처리 |
+| `landing/src/i18n/translate.ts` | 순수 변환 로직 — `translate()` · 주소로 언어 판단(`langFromPath`) · 저장값 처리 |
 | `landing/src/i18n/LanguageContext.tsx` | `LanguageProvider` · `useI18n()` · `<T>`(줄바꿈 문구) · 문서 언어·제목 반영 |
-| `landing/src/components/LangToggle.tsx` | 헤더와 모바일 메뉴의 KO / EN 버튼 |
+| `landing/src/components/LangToggle.tsx` | 헤더와 모바일 메뉴의 KO / EN 링크 |
 
 검색엔진에는 빌드할 때 `hreflang`(`ko` · `en` · `x-default`) 링크가 함께 들어갑니다
 (`landing/vite.config.ts` 의 `injectLanguageAlternates` — HTML 에 직접 쓰면 Vite 가 번들 대상으로 오해해 빌드가 깨집니다).
 
-`hreflang` 은 **각 언어의 canonical 주소**를 가리킵니다 — `ko` → `https://www.cuberry.kr/`,
-`en` → `https://www.cuberry.kr/?lang=en`, `x-default` → `https://www.cuberry.kr/`.
-`?lang=ko` 는 canonical 이 `/` 이므로 `hreflang` 에 쓰지 않습니다(같은 규칙을 `sitemap.xml`·`en/index.html`·`kr/index.html` 도 지킵니다).
-화면에서 언어를 바꾸면 `LanguageContext.syncCanonical` 이 `canonical`·`og:url`·`og:locale` 을 지금 주소에 맞춰
-다시 씁니다 — 영문(`/?lang=en`)이 국문 정본(`/`)으로 흡수되지 않게 하기 위해서입니다.
+`hreflang` 은 **각 언어의 canonical 주소**를 가리킵니다 — 첫 화면은 `ko` → `https://www.cuberry.kr/`,
+`en` → `https://www.cuberry.kr/en/`, `x-default` → `https://www.cuberry.kr/`. 글마다의 쪽도 같은 규칙으로 짝을 짓습니다.
 
 ## 팀 프로필 (PD·감독 얼굴 사진 / 이력)
 

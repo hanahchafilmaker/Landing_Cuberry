@@ -23,7 +23,7 @@ function HeroTitle({ text }: { text: string }) {
 /** 가격 중복을 덜고 문의 동선을 분명하게 한 에디토리얼 히어로. */
 export function Hero() {
   const { settings } = useContent();
-  const { t } = useI18n();
+  const { t, asset } = useI18n();
 
   // 헤더에 가리지 않게 하는 위쪽 여백은 main 이 담당한다(그 자리에 콘텐츠 탭 바가 들어간다)
   return (
@@ -94,7 +94,7 @@ export function Hero() {
               {heroStills.map((still, i) => (
                 <img
                   key={still.src}
-                  src={still.src}
+                  src={asset(still.src)}
                   alt={t(still.alt)}
                   loading={i === 0 ? "eager" : "lazy"}
                   fetchPriority={i === 0 ? "high" : "auto"}

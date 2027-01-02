@@ -41,7 +41,7 @@ function StoryboardGrid() {
  * 글자 크기·구분선만 디자인 값에 맞추고, 구성(비교 → 보드)은 유지한다.
  */
 export function AILab() {
-  const { t } = useI18n();
+  const { t, asset } = useI18n();
 
   return (
     <section id="lab" className="section">
@@ -115,7 +115,7 @@ export function AILab() {
 
             <div className="relative mt-5 overflow-hidden rounded-[4px] border border-line">
               <img
-                src="images/lab-storyboard.jpg"
+                src={asset("images/lab-storyboard.jpg")}
                 alt={t("홀로그램 스토리보드 앞에서 연출하는 감독")}
                 loading="lazy"
                 decoding="async"

@@ -46,8 +46,11 @@ jobs:
 
       - name: Committed bundles are up to date
         run: |
-          if ! git diff --exit-code -- index.html admin-v2/index.html; then
-            echo "::error::루트 index.html 또는 admin-v2/index.html 이 소스와 다릅니다. 'npm run build' 후 커밋하세요."
+          # 글마다의 쪽·색인 목록도 빌드가 만든다(scripts/build-pages.mjs). 새로 생긴 파일까지 본다.
+          changed=$(git status --porcelain -- index.html admin-v2/index.html en works news press company faq privacy terms sitemap.xml feed.xml robots.txt llms.txt)
+          if [ -n "$changed" ]; then
+            echo "$changed"
+            echo "::error::빌드 결과물이 소스와 다릅니다. 'npm run build' 후 커밋하세요."
             exit 1
           fi
 

@@ -1,22 +1,13 @@
-# 큐브베리 랜딩 — 크롤러 안내
-# 공식 주소: https://www.cuberry.kr/  (GitHub Pages 미러·Render 주소는 canonical 로 정리)
-#
-# 사이트 본문은 `/`(국문) · `/?lang=en`(영문) 두 주소뿐이고, 두 주소의 관계는
-# canonical · hreflang · sitemap.xml 이 서로 같은 규칙으로 설명합니다.
+# 큐브베리 홈페이지 로봇 안내 (scripts/build-pages.mjs 가 만든 파일입니다. 직접 고치지 마세요)
+# 검색 로봇: 글은 모두 허용, 관리자·소스·문서는 불허
 User-agent: *
 Allow: /
-
-# 어드민·API·업로드 경로 — 공개 인덱스에서 제외
 Disallow: /admin
 Disallow: /admin-v2
 Disallow: /api/
 Disallow: /uploads/
 Disallow: /portfolio_thumbs/
 Disallow: /team_portraits/
-
-# 저장소가 GitHub Pages 로 그대로 배포되므로(CNAME = www.cuberry.kr)
-# 소스·문서·테스트 파일도 같은 도메인에서 열립니다. 검색 결과에 섞이지 않게 막습니다.
-# 화면에 쓰이는 이미지(/images/)와 robots·sitemap 은 막지 않습니다.
 Disallow: /landing/
 Disallow: /admin-import/
 Disallow: /design-incoming/
@@ -32,8 +23,43 @@ Disallow: /package-lock.json
 Disallow: /render.yaml
 Disallow: /render.free.yaml
 
-# 레거시 어드민(admin/)은 admin-v2/로 리다이렉트됩니다.
-# /en · /kr 은 언어 진입용 별칭(→ /?lang=en · /?lang=ko)이며 페이지 자체는 noindex 입니다.
-# GitHub Pages 미러 주소도 canonical 이 www.cuberry.kr 이므로 검색엔진에는 공식 주소만 남습니다.
+# AI 검색과 이용자 요청으로 읽는 로봇(ChatGPT, Claude, Perplexity): 검색 로봇과 같게 허용
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /admin-v2
+Disallow: /api/
+Disallow: /uploads/
+Disallow: /portfolio_thumbs/
+Disallow: /team_portraits/
+Disallow: /landing/
+Disallow: /admin-import/
+Disallow: /design-incoming/
+Disallow: /drive-incoming/
+Disallow: /docs/
+Disallow: /scripts/
+Disallow: /server/
+Disallow: /test/
+Disallow: /README.md
+Disallow: /portfolio_audit_report.md
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /render.yaml
+Disallow: /render.free.yaml
+
+# AI 모델 학습용 로봇: 불허 (XCONDA 허브와 같은 기준)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+Disallow: /
 
 Sitemap: https://www.cuberry.kr/sitemap.xml

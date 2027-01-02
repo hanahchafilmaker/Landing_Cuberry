@@ -67,6 +67,13 @@ export type SiteContent = {
   fromCms: boolean;
 };
 
+/**
+ * 홈페이지에 보이지 않기로 한 작품(2027-01-02 대표님 결정: 광고 3편).
+ * 어드민·DB 기록은 지우지 않고 화면에서만 뺀다. 다시 보이려면 여기서 지우면 된다.
+ */
+const HIDDEN_WORKS = [/비치오네|bicione/i, /지메틱|siematic/i, /셀렉스|sellect|selex/i];
+const isHiddenWork = (title?: string) => HIDDEN_WORKS.some((pattern) => pattern.test(String(title || "")));
+
 const isPlayable = (url?: string) =>
   Boolean(url) && (/drive\.google\.com/.test(url!) || /\.(mp4|webm|mov)(\?|#|$)/i.test(url!) || /youtu\.?be|vimeo\.com/.test(url!));
 
@@ -186,7 +193,7 @@ export function mapCmsContent(data: CmsContent | null | undefined): SiteContent 
 
   // 예전 Drive 시드/DB 행은 삭제하지 않되 랜딩에선 쓰지 않는다. Drive 영상은 별도 폴더 연동이 정본이다.
   const works = data.portfolio
-    ?.filter((item) => item.source !== "drive" && !String(item.landingSlot || "").startsWith("drive-"))
+    ?.filter((item) => !isHiddenWork(item.title) && item.source !== "drive" && !String(item.landingSlot || "").startsWith("drive-"))
     .map(portfolioCard);
 
   const rawTeam = isStaleSeedTeam(data.team)

@@ -52,7 +52,7 @@
 
 ```
 www.cuberry.kr/                 → 새 랜딩 (한국어 정본)            [GitHub Pages · 커스텀 도메인]
-www.cuberry.kr/en/              → /?lang=en (영문, 별칭→자동 이동)  [같은 파일]
+www.cuberry.kr/en/              → 영문 정본 (2027-01 부터 실제 쪽)     [GitHub Pages]
 www.cuberry.kr/admin-v2         → 콘텐츠 관리 화면(로그인 필요)      [정적 화면]
 cuberry.kr                      → www.cuberry.kr 로 301            [기존 AWS 자원 — 레코드 그대로]
 old.cuberry.kr                  → 구 회사 소개 사이트(보존)          [기존 AWS 자원 + 별칭 추가]
@@ -169,7 +169,7 @@ curl -s https://www.cuberry.kr | grep -o 'rel="canonical" href="[^"]*"'   # http
 
 - [ ] `https://www.cuberry.kr` 새 랜딩(히어로·포트폴리오) 정상 표시
 - [ ] `https://cuberry.kr` → `https://www.cuberry.kr` 로 주소가 바뀜(기존 AWS 301)
-- [ ] `https://www.cuberry.kr/en/` → 영문 화면(`/?lang=en`)
+- [ ] `https://www.cuberry.kr/en/` → 영문 화면
 - [ ] `https://www.cuberry.kr/admin-v2` 로그인 → 문의/포트폴리오 저장 → 랜딩 반영
 - [ ] 랜딩 문의 폼 전송 200(어드민 문의 목록에 표시)
 - [ ] 카카오톡/슬랙에 `https://www.cuberry.kr` 붙여 미리보기 카드 확인
@@ -190,7 +190,7 @@ curl -s https://www.cuberry.kr | grep -o 'rel="canonical" href="[^"]*"'   # http
 
 ### 추천 (기술적으로 깔끔한 순서)
 
-1. **언어는 “한 도메인 안 경로”로만 나눈다.** 정본은 `www.cuberry.kr`(한국어) + `www.cuberry.kr/en/`(영문). 이미 구현되어 있습니다 — 랜딩은 브라우저 언어를 보고 자동으로 영문을 보여주고, `?lang=en` 으로 고정할 수 있으며, `/en/` 진입 별칭도 만들었습니다.
+1. **언어는 “한 도메인 안 경로”로만 나눈다.** 정본은 `www.cuberry.kr`(한국어) + `www.cuberry.kr/en/`(영문). 이미 구현되어 있습니다 — 2027-01 부터 `/en/` 이 실제 영문 쪽이고, 예전 주소 `/?lang=en` 은 `/en/` 으로 옮겨 갑니다.
 2. **`cubeberry.ai` 는 지금 그대로 두거나, 정리가 필요하면 301 로 `https://www.cuberry.kr/en/`** 로 보냅니다. 두 도메인이 같은 내용을 각각 서비스하는 상태(=안 B 를 “두 도메인”으로 구현)는 권장하지 않습니다.
 3. 제품(XCONDA 등) 영문 사이트를 계속 별도 운영해야 한다면, 그건 **회사 소개(랜딩)와 목적이 다른 사이트**이므로 지금처럼 유지하고 서로 링크만 걸어둡니다. 이때도 “같은 내용을 두 도메인에 복제”하지 마세요.
 
@@ -208,17 +208,14 @@ curl -s https://www.cuberry.kr | grep -o 'rel="canonical" href="[^"]*"'   # http
 
 ### 안 B(`/kr`, `/us` 경로 분기)를 실제로 하려면 — 구현 3가지
 
-경로로 언어를 나누는 것 자체는 좋은 방식입니다. 다만 **현재 랜딩은 경로 라우터가 없고**(언어를 `?lang=` 로 고름),
-정적 호스팅(GitHub Pages)은 **서버 리라이트를 지원하지 않습니다.** 그래서 방법이 갈립니다.
+경로로 언어를 나누는 것 자체는 좋은 방식입니다. 2027-01 에 아래 **B-1** 로 바꿨습니다. (검토 당시 랜딩은 언어를 `?lang=` 로 골랐고,
+정적 호스팅(GitHub Pages)은 **서버 리라이트를 지원하지 않아** 방법이 갈렸습니다.)
 
 | 구현 | 내용 | 작업량 | 전제 |
 | --- | --- | --- | --- |
-| **B-1. 경로별 정적 빌드** | 빌드에서 `index.html`(ko) + `en/index.html`(en) 을 만들고, 랜딩이 **자기 기준 경로**(`/en/`)를 계산해 이미지·API·앵커 경로를 붙이게 한다 | 반나절(코드 수정 + 테스트) | 없음. 지금 구조 그대로 가능 |
+| **B-1. 경로별 정적 빌드** | 빌드에서 `index.html`(ko) + `en/index.html`(en) 을 만들고, 랜딩이 **자기 기준 경로**(`/en/`)를 계산해 이미지·API·앵커 경로를 붙이게 한다 | 완료 | 없음. **현재 구현** (`scripts/build-pages.mjs`) |
 | **B-2. 리라이트** | `/en/…` 요청을 내부적으로 루트 파일로 매핑해 서빙(Cloudflare Worker · Nginx · Render 서버) | 서버 코드 5~20줄 | 공식 도메인을 Pages 가 아니라 리라이트 가능한 호스팅으로 옮겨야 함 |
-| **B-3. 별칭 + 쿼리(현재 구현)** | `/en/` · `/kr/` 는 진입용 별칭(noindex) 으로 두고 실제 화면은 `/?lang=en` 하나로 관리. SEO 는 hreflang + canonical 로 정리 | 완료 | 없음. **이미 적용되어 있음** |
-
-**권장 순서** — ① B-3 로 지금 연결(오늘 가능) → ② 영문 트래픽이 늘거나 대표님이 “영문은 별도 페이지”를 원하시면 B-1 로 승격
-(별칭 파일을 실제 페이지로 교체, 쿼리 주소는 canonical 로 흡수) → 리라이트가 꼭 필요할 때만 공식 도메인을 옮겨 B-2.
+| **B-3. 별칭 + 쿼리(2026-10 ~ 2026-12)** | `/en/` · `/kr/` 는 진입용 별칭(noindex) 으로 두고 실제 화면은 `/?lang=en` 하나로 관리. SEO 는 hreflang + canonical 로 정리 | - | B-1 로 대체됨 |
 
 **“두 도메인에 언어를 나눠 담는 방식”(예: cuberry.kr=국문, cubeberry.ai=영문)은 권하지 않습니다.** 검색엔진에서
 같은 회사 소개가 두 정본으로 갈라지고, 콘텐츠·배포·백업·사이트맵을 두 벌 관리해야 합니다. 언어는 한 도메인 안 경로로
@@ -228,13 +225,15 @@ curl -s https://www.cuberry.kr | grep -o 'rel="canonical" href="[^"]*"'   # http
 
 ## 5. 이 저장소에 이미 반영된 것 (2026-10-21, 작업 브랜치)
 
+> 2027-01 에 언어 주소가 `/?lang=en` 에서 `/en/` 으로 바뀌었습니다. 아래 표의 다국어 줄은 지금 상태로 고쳐 두었습니다.
+
 | 항목 | 파일 | 내용 |
 | --- | --- | --- |
 | 정본 주소 | `landing/index.html` (+ 빌드 산출물 `index.html`) | canonical·`og:url`·`og:image`·`twitter:image`·JSON-LD 를 `https://www.cuberry.kr/` 로 고정 |
-| 검색엔진 | `sitemap.xml`, `robots.txt` | 사이트맵·Sitemap 지시자를 `https://www.cuberry.kr/` 로 변경. 정본 두 개(`/`, `/?lang=en`)를 모두 등재 |
-| 다국어 | `landing/vite.config.ts` | `hreflang` ko/en/x-default 를 **각 언어의 canonical 주소**로 주입 — `ko` → `https://www.cuberry.kr/`, `en` → `…/?lang=en`, `x-default` → `https://www.cuberry.kr/` (미러 주소가 정본으로 오해되지 않게). `?lang=ko` 는 canonical 이 `/` 라 hreflang 에 쓰지 않음 |
-| 다국어(런타임) | `landing/src/i18n/LanguageContext.tsx` | `syncCanonical` 이 `canonical`·`og:url`·`og:locale` 을 현재 주소에 맞춰 갱신 → 영문(`/?lang=en`)이 국문 정본으로 흡수되지 않음. 판단 기준은 화면 언어가 아니라 **주소** |
-| 언어 별칭 | `en/index.html`, `kr/index.html` | `/en/` → `/?lang=en`, `/kr/` → `/?lang=ko` (noindex, canonical 지정, 상대경로라 서브경로 배포에서도 동작) |
+| 검색엔진 | `sitemap.xml`, `robots.txt` | 사이트맵·Sitemap 지시자를 `https://www.cuberry.kr/` 로 변경. 글마다의 주소를 모두 등재(빌드가 생성) |
+| 다국어 | `landing/vite.config.ts`, `scripts/build-pages.mjs` | `hreflang` ko/en/x-default 를 **각 언어의 canonical 주소**로 주입 — `ko` → `https://www.cuberry.kr/`, `en` → `https://www.cuberry.kr/en/`, `x-default` → `https://www.cuberry.kr/` |
+| 다국어(화면) | `landing/src/i18n/LanguageContext.tsx` | 화면 언어는 주소(`/` 또는 `/en/`)로 정함 |
+| 언어 별칭 | `kr/index.html` | `/kr/` → `/?lang=ko` (noindex, canonical 지정, 상대경로라 서브경로 배포에서도 동작) |
 | 서버 | `server/index.mjs` | Render 로 서빙할 때도 `/en/`·`/kr/` 라우트 동작 |
 | API 허용 | `server/lib/config.mjs` | 기본 허용 Origin 에 `https://www.cuberry.kr`(정본) + `https://cuberry.kr`(apex 301 진입) — 어느 쪽으로 들어와도 로그인·문의 동작 |
 | 배포 설정 | `render.yaml`, `render.free.yaml` | `ADMIN_ALLOWED_ORIGINS` 에 두 주소 모두 명시 |

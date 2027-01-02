@@ -1,0 +1,101 @@
+[
+  {
+    "kind": "notice",
+    "date": "2027-01-01",
+    "title": ["[안내] 블로킹보드 AI 기능, 1월 31일부터 크레딧으로 이용합니다", "Blocking Board AI features move to credits from 31 January"],
+    "summary": ["1월 30일까지는 무료입니다. 이후 장면당 처음 100크레딧, 다시 만들 때 50크레딧입니다.", "Free until 30 January. After that, 100 credits for the first run per scene and 50 to regenerate."],
+    "url": "https://hub.xconda.ai/notice/blocking-board-ai-credit/"
+  },
+  {
+    "kind": "notice",
+    "date": "2026-12-28",
+    "title": ["플렉스보드 3.0 업데이트 — 먼저 연출하고, 그다음 생성하세요", "Flex Board 3.0 update — direct first, then generate"],
+    "summary": ["대본 한 장면을 컷별 스토리보드로 만드는 흐름을 다섯 단계로 정리했습니다.", "Turning one script scene into a shot-by-shot storyboard, in five steps."],
+    "url": "https://hub.xconda.ai/notice/flexboard-3-0-update/"
+  },
+  {
+    "kind": "notice",
+    "date": "2026-12-24",
+    "title": ["Seedance 2.6 4K + PixVerse V7, 엑스콘다에서 바로 만나보세요", "Seedance 2.6 4K + PixVerse V7 now available on XCONDA"],
+    "summary": ["Seedance 2.6이 4K를 지원하고 PixVerse V7이 새로 추가됐습니다.", "Seedance 2.6 now supports 4K, and PixVerse V7 has been added."],
+    "url": "https://hub.xconda.ai/notice/seedance-26-4k-pixverse-v7/"
+  },
+  {
+    "kind": "notice",
+    "date": "2026-12-18",
+    "title": ["웰컴 크레딧 500 지급 재개 안내 (신규 회원 · Verify 인증 후 자동 지급)", "Welcome credits of 500 resumed (new members, auto-granted after Verify)"],
+    "summary": ["신규 회원이 Verify 인증을 마치면 자동 지급됩니다. 기존 회원은 대상이 아닙니다.", "Granted automatically once a new member completes Verify. Existing members are not eligible."],
+    "url": "https://hub.xconda.ai/notice/welcome-credit-resume/"
+  },
+  {
+    "kind": "notice",
+    "date": "2026-11-17",
+    "title": ["XCONDA 워크스페이스 베타 오픈: 팀 프로젝트·멤버·크레딧을 한곳에서", "XCONDA Workspace beta — team projects, members and credits in one place"],
+    "summary": ["기업과 팀이 프로젝트, 멤버, 크레딧을 한곳에서 관리합니다.", "Companies and teams manage projects, members and credits in one place."],
+    "url": "https://hub.xconda.ai/notice/xconda-workspace-beta-open/"
+  },
+  {
+    "kind": "blog",
+    "date": "2027-01-02",
+    "category": ["제작 가이드", "Production guide"],
+    "title": ["형사가 너무 일찍 웃었다면? 플렉스보드 3.0으로 한 컷만 고치는 법", "The detective smiled too soon? Fixing a single panel in Flex Board 3.0"],
+    "summary": ["네 컷 콘티에서 세 번째 컷만 고치고 앞뒤 컷이 이어지는지 확인하는 4단계 실습입니다.", "A four-step exercise: fix only the third of four panels, then check the cuts on either side."],
+    "url": "https://hub.xconda.ai/post/flexboard-3-0-fix-one-panel-check-adjacent-cuts/"
+  },
+  {
+    "kind": "blog",
+    "date": "2027-01-02",
+    "category": ["제작 가이드", "Production guide"],
+    "title": ["AI로 만든 3분 액션, 〈김부장〉 추격전에서 짚어 본 컷의 순서", "A three-minute AI action scene: cut order in the Kim Bujang chase"],
+    "summary": ["SBS 드라마의 AI 액션 장면을 계기로 추격전 네 컷의 축, 위치, 속도를 점검합니다.", "Prompted by an SBS drama’s AI action scene, a check of axis, position and speed across four chase cuts."],
+    "url": "https://hub.xconda.ai/post/ai-chase-scene-edit-question-kim-bujang/"
+  },
+  {
+    "kind": "blog",
+    "date": "2027-01-02",
+    "category": ["제작 가이드", "Production guide"],
+    "title": ["대본 분석표부터 원본 영상까지, AI 제작 도구가 다음 작업자에게 넘기는 것", "From script breakdown to source footage: what AI tools hand to the next person"],
+    "summary": ["제작 도구들의 인계 방식을 비교하고 인계 메모 세 줄을 정리했습니다.", "How production tools hand work over, plus a three-line handoff note."],
+    "url": "https://hub.xconda.ai/post/ai-production-handoff-script-breakdown-session-reuse/"
+  },
+  {
+    "kind": "blog",
+    "date": "2027-01-02",
+    "category": ["제작 가이드", "Production guide"],
+    "title": ["카메라가 돌아오면 문은 같은 자리에 있을까? GenFusion360과 E3G가 다루는 공간", "When the camera returns, is the door still there? The spaces of GenFusion360 and E3G"],
+    "summary": ["가상 세트의 문과 소품 위치를 네 방향에서 검수하는 방법을 소개합니다.", "Checking doors and props in a virtual set from four directions."],
+    "url": "https://hub.xconda.ai/post/virtual-set-four-view-continuity-panorama-research/"
+  },
+  {
+    "kind": "blog",
+    "date": "2027-01-02",
+    "category": ["제작 가이드", "Production guide"],
+    "title": ["1월 31일부터 블로킹보드 AI 재생성은 얼마일까? 장면별 계산법", "What will Blocking Board AI cost from 31 January? A per-scene guide"],
+    "summary": ["블로킹보드 AI 크레딧을 장면별 예시와 흐름도로 계산해 봅니다.", "Blocking Board AI credits worked out with per-scene examples and a flowchart."],
+    "url": "https://hub.xconda.ai/post/blocking-board-ai-credit-per-scene-calculation/"
+  },
+  {
+    "kind": "blog",
+    "date": "2027-01-02",
+    "category": ["제작 가이드", "Production guide"],
+    "title": ["AI가 앞 컷을 너무 잘 기억하면 생기는 일", "What happens when AI remembers the previous cut too well"],
+    "summary": ["앞 컷을 지나치게 물려받아 장소까지 따라오는 문제와 장면 초기화 방법을 다룹니다.", "Why a location can carry over from the previous cut, and how to reset the scene."],
+    "url": "https://hub.xconda.ai/post/ai-video-over-conditioning-scene-state-reset/"
+  },
+  {
+    "kind": "blog",
+    "date": "2026-12-29",
+    "category": ["제작 가이드", "Production guide"],
+    "title": ["플렉스보드 3.0 완벽 정리: 기존 대비 변경점·장점·5단계 사용법", "Flex Board 3.0 in full: what changed, why it helps, and the 5-step guide"],
+    "summary": ["시트·패널 보기, 문제 컷만 골라 고치기 등 달라진 점과 사용 순서입니다.", "What is new, including sheet and panel views and single-panel fixes, and how to use it."],
+    "url": "https://hub.xconda.ai/post/flexboard-3-0-changes-benefits-guide/"
+  },
+  {
+    "kind": "blog",
+    "date": "2026-12-26",
+    "category": ["제작 가이드", "Production guide"],
+    "title": ["매 컷마다 세트장을 새로 짓지 않는 법: TURN × Blocking Board 에셋 재사용 전략", "Stop rebuilding the set every cut: the TURN × Blocking Board asset reuse strategy"],
+    "summary": ["360° 배경과 동선, 소품을 에셋으로 묶어 다시 쓰는 운영 규칙을 정리했습니다.", "Rules for reusing 360° backgrounds, blocking and props as shared assets."],
+    "url": "https://hub.xconda.ai/post/turn-blocking-board-reusable-asset-library/"
+  }
+]
