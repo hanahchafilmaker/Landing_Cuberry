@@ -11,6 +11,7 @@
 //   6. 어드민 수동 백업도 해시를 기록 → 이어지는 크론은 건너뛴다
 //   7. GITHUB_TOKEN 미설정 → 503 (워크플로가 실패해야 GitHub 이 소유자에게 메일로 알린다)
 //   8. GET /api/cron/backup 은 백업을 트리거하지 않는다(세션 필요 → 401)
+//   9. 상담 문의는 자동·수동 백업과 JSON 내려받기 어디에도 담기지 않는다(어드민 화면에는 남는다)
 //   (+) summary.lastBackupAt/lastBackupHash, 해시·시크릿 비교 단위 검증
 //
 // 실행: npm run test:cron  (npm test 에 포함되어 있다)
@@ -245,7 +246,7 @@ try {
       const put = mockC.puts()[0];
       expect("경로가 seed.json", put.url.includes("/repos/mock/repo/contents/server/seed.json"), true);
       expect("branch 지정", JSON.parse(put.body).branch, "main");
-      expect("내용이 바뀐 문의/콘텐츠 백업본", Array.isArray(put.decoded.inquiries), true);
+      expect("콘텐츠 백업본(작품 목록)", Array.isArray(put.decoded.portfolio) && put.decoded.portfolio.length > 0, true);
       expect("settings 포함", typeof put.decoded.settings?.brandName, "string");
       expect("exportedAt 포함(사람이 읽는 시각)", typeof put.decoded.exportedAt, "string");
       expect("커밋 메시지에 backup", String(JSON.parse(put.body).message).includes("admin backup"), true);
@@ -300,6 +301,23 @@ try {
       const getRes = await fetch(`${origin}/api/cron/backup`, { headers: { "x-cron-secret": SECRET } });
       expect("GET → 401 (세션 없음)", getRes.status, 401);
       expect("GET 은 커밋하지 않음", mockC.puts().length, 3);
+
+      // ── 9. 상담 문의는 어떤 백업 경로로도 나가지 않는다 ──
+      console.log("\n[9] 문의가 들어와도 백업 내용은 그대로");
+      const visitor = { company: "백업시험회사", name: "백업시험이름", email: "backup-check@example.com", phone: "010-0000-1234", message: "백업시험내용입니다" };
+      const leaked = (value) => Object.values(visitor).filter((word) => JSON.stringify(value).includes(word));
+      const sent = await fetch(`${origin}/api/partnership`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(visitor) });
+      expect("문의 접수", sent.status, 200);
+      const stored = (await (await fetch(`${origin}/api/admin/content`, { headers: admin.headers })).json()).inquiries;
+      expect("어드민 화면에는 문의가 그대로 있음", stored.some((item) => item.email === visitor.email && item.name === visitor.name), true);
+      const putsBefore = mockC.puts().length;
+      expect("자동 백업: 문의만 늘면 바뀐 것이 없음", (await (await trigger(origin)).json()).skipped, "no-change");
+      const exported = await (await fetch(`${origin}/api/admin/export`, { headers: admin.headers })).json();
+      expect("JSON 내려받기에 문의 없음", ["inquiries" in exported, leaked(exported)], [false, []]);
+      const again = await fetch(`${origin}/api/admin/github-backup`, { method: "POST", headers: admin.headers });
+      expect("수동 백업 성공", [again.status, mockC.puts().length], [200, putsBefore + 1]);
+      const manualSeed = mockC.puts().at(-1).decoded;
+      expect("수동 백업에 문의 없음", ["inquiries" in manualSeed, leaked(manualSeed)], [false, []]);
     },
   );
 } finally {
