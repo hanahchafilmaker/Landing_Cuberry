@@ -354,8 +354,8 @@ ADMIN_ALLOWED_ORIGINS=https://cuberry.com
 
 토큰을 설정하지 않은 경우에는 기존처럼 **"JSON 내려받기"** 후 `server/seed.json`을 직접 교체·커밋할 수 있습니다.
 
-내보내는 JSON은 `seed.json` 과 필드 이름이 완전히 같고, `inquiries`(상담 문의)와 `exportedAt` 만 추가로 담깁니다.
-시드 로더는 이 두 키를 읽지 않으므로 그대로 `seed.json` 에 넣어도 안전합니다.
+내보내는 JSON은 `seed.json` 과 필드 이름이 완전히 같고, `exportedAt`(내보낸 시각)만 추가로 담깁니다.
+상담 문의는 백업에 담지 않습니다. 문의는 서버 DB 에만 있고 어드민 **문의** 화면에서 봅니다.
 
 공개 콘텐츠만 가져와도 되면(비공개 초안·문의 제외) `npm run sync:seed` 한 줄로 운영 서버의 내용을
 `server/seed.json` 에 바로 기록합니다. 로그인이 필요 없어 자잘한 배포 후 정리에 편합니다.

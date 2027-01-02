@@ -161,9 +161,8 @@ export function exportSeed() {
     portfolio: content.portfolio.map((item) => omit(item, ["id", "createdAt", "updatedAt"])),
     faqs: content.faqs.map((item) => omit(item, ["id", "updatedAt"])),
     team: content.team.map((item) => omit(item, ["id", "updatedAt"])),
-    // 문의로 들어온 상담 기록. seed 로더는 이 키를 읽지 않지만 백업에 함께 담아둔다.
-    // notificationStatus 는 매번 바뀌는 파생 값이라 백업에서 제외한다.
-    inquiries: content.inquiries.map((item) => omit(item, ["id", "updatedAt", "notificationStatus"])),
+    // 상담 문의(inquiries)는 담지 않는다. 이 결과는 저장소에 커밋되는 사이트 콘텐츠이고,
+    // 문의는 서버 DB 와 어드민 화면에만 둔다. (test/cron-backup.mjs [9] 에서 고정)
   };
 }
 
