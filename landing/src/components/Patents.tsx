@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/LanguageContext";
 
 /** PATENTS — 등록과 가출원 자료를 구분하고, 개인정보를 가린 증빙 이미지를 보여준다. */
 export function Patents() {
-  const { t } = useI18n();
+  const { t, asset } = useI18n();
 
   return (
     <section id="patents" className="section">
@@ -36,14 +36,14 @@ export function Patents() {
                 </div>
 
                 <a
-                  href={patent.image}
+                  href={asset(patent.image)}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t("{title} 증빙 이미지 크게 보기", { title: t(patent.title) })}
                   className="group relative block overflow-hidden rounded-[3px] border border-line-2 bg-[#e7e5df] p-3"
                 >
                   <img
-                    src={patent.image}
+                    src={asset(patent.image)}
                     alt=""
                     loading="lazy"
                     decoding="async"

@@ -3,13 +3,13 @@ import { useI18n } from "@/i18n/LanguageContext";
 
 /** FOUNDER & CEO — 사진 한 장, 인용 한 문장, 이력은 dt/dd 표로. */
 export function Founder() {
-  const { t, lang } = useI18n();
+  const { t, lang, asset } = useI18n();
 
   return (
     <section id="founder" className="section">
       <div className="shell flex flex-wrap items-start gap-x-12 gap-y-8">
         <img
-          src={founder.image}
+          src={asset(founder.image)}
           alt={t("{name} 대표 프로필 사진", { name: t(founder.name) })}
           loading="lazy"
           decoding="async"

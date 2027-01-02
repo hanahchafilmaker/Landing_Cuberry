@@ -1,0 +1,223 @@
+[
+  {
+    "slug": "vpland-xconda-3d-rehearsal",
+    "date": "2026-12-12",
+    "outlet": ["VP Land", "VP Land"],
+    "title": ["Cubeberry’s Xconda Rehearses Sets, Storyboards and 3D Blocking Before AI Video Generation", "Cubeberry’s Xconda Rehearses Sets, Storyboards and 3D Blocking Before AI Video Generation"],
+    "summary": ["AI 영상을 만들기 전에 세트, 콘티, 동선을 3D로 미리 맞춰 보는 엑스콘다를 소개했습니다.", "On Xconda, which lets producers set up sets, storyboards and blocking in 3D before generating."],
+    "more": ["VP Land는 영상 제작 기술을 다루는 해외 매체입니다. 기사는 엑스콘다가 세트, 콘티, 배우와 카메라의 동선을 3D로 먼저 맞춘 뒤 영상을 생성하게 해, 다시 만드는 횟수를 줄이려는 도구라고 소개했습니다.", "VP Land covers film and video production technology. Its story describes how Xconda lets teams fix sets, storyboards and blocking in 3D first, aiming to cut the number of regenerations."],
+    "url": "https://www.vp-land.com/stories/cubeberrys-xconda-rehearses-sets-storyboards-and-3d-blocking-before-ai-video-generation",
+    "index": true,
+    "works": []
+  },
+  {
+    "slug": "prnewswire-xconda-launch",
+    "date": "2026-12-10",
+    "outlet": ["PR Newswire 보도자료", "PR Newswire release"],
+    "title": ["Xconda, developed by Cubeberry, lets producers rehearse AI video in 3D before they generate it", "Xconda, developed by Cubeberry, lets producers rehearse AI video in 3D before they generate it"],
+    "summary": ["큐브베리가 미국에 배포한 영문 보도자료입니다. 생성 전 3D 리허설 방식을 설명합니다.", "Cubeberry’s own release on rehearsing AI video in 3D before generation."],
+    "more": ["큐브베리가 직접 배포한 영문 보도자료입니다. 자체 제작한 AI 드라마 파일럿 4편에서 컷당 다시 생성한 횟수가 6~7회에서 3~4회로 줄었다는 내용이 담겨 있습니다. 이 수치는 큐브베리가 자체 집계한 값입니다.", "This is CUBEBERRY’s own press release. It reports that regenerations per shot fell from 6–7 to 3–4 across its four AI drama pilots. The figures are self-reported."],
+    "url": "https://www.prnewswire.com/news-releases/xconda-developed-by-cubeberry-lets-producers-rehearse-ai-video-in-3d-before-they-generate-it-302963298.html",
+    "index": true,
+    "works": []
+  },
+  {
+    "slug": "aibrief-xconda-us",
+    "date": "2026-12-10",
+    "outlet": ["AI Brief", "AI Brief"],
+    "title": ["Cubeberry pitches Xconda, which plans AI video shots in 3D before generation, to US producers", "Cubeberry pitches Xconda, which plans AI video shots in 3D before generation, to US producers"],
+    "summary": ["미국 제작자에게 엑스콘다를 알리는 큐브베리의 행보를 전했습니다.", "On Cubeberry introducing Xconda to US producers."],
+    "url": "https://dailyaibrief.com/news/cubeberry-xconda-3d-rehearsal-ai-video-s76nksAt",
+    "index": false,
+    "sameStory": "prnewswire-xconda-launch",
+    "works": []
+  },
+  {
+    "slug": "news1-ai-festival-booth",
+    "date": "2026-12-07",
+    "outlet": ["뉴스1", "News1"],
+    "title": ["큐브베리, ‘전국민 AI 페스티벌’서 AI 웹드라마 제작 체험 부스 선보인다", "CUBEBERRY to present an AI web drama booth at the National AI Festival"],
+    "summary": ["12월 11일부터 13일까지 DDP 아트홀에서 여는 무료 체험 부스를 소개했습니다.", "On the free hands-on booth at DDP Art Hall, 11–13 December."],
+    "more": ["2026 전국민 AI 페스티벌은 12월 11일부터 13일까지 서울 DDP 아트홀에서 열렸습니다. 큐브베리 부스에서는 엑스콘다로 짧은 웹드라마 장면을 약 5분 만에 만들어 보는 무료 체험을 운영했습니다.", "The 2026 National AI Festival ran at DDP Art Hall in Seoul from 11 to 13 December. At the CUBEBERRY booth, visitors could make a short web drama scene with XCONDA in about five minutes, free of charge."],
+    "url": "https://www.news1.kr/entertain/celebrity-topic/6378693",
+    "index": true,
+    "works": []
+  },
+  {
+    "slug": "sportskhan-ai-festival-booth",
+    "date": "2026-12-07",
+    "outlet": ["스포츠경향", "Sports Kyunghyang"],
+    "title": ["큐브베리, ‘2026 전국민 AI 페스티벌’서 AI 웹드라마 제작 체험 부스 운영", "CUBEBERRY to run an AI web drama production booth at the 2026 National AI Festival"],
+    "summary": ["엑스콘다로 짧은 웹드라마 장면을 직접 만들어 보는 체험을 전했습니다.", "On visitors making a short web drama scene with Xconda."],
+    "url": "https://sports.khan.co.kr/article/202612071547003",
+    "index": false,
+    "sameStory": "news1-ai-festival-booth",
+    "works": []
+  },
+  {
+    "slug": "newsculture-ai-festival-booth",
+    "date": "2026-12-07",
+    "outlet": ["뉴스컬처", "NewsCulture"],
+    "title": ["큐브베리, ‘2026 전국민 AI 페스티벌’ 출격…웹드라마 제작 체험 운영", "CUBEBERRY heads to the 2026 National AI Festival with a web drama workshop booth"],
+    "summary": ["체험 부스와 함께 상영하는 AI 웹드라마 4편을 소개했습니다.", "On the booth and the four AI web dramas shown there."],
+    "url": "https://www.nc.press/news/articleView.html?idxno=632809",
+    "index": false,
+    "sameStory": "news1-ai-festival-booth",
+    "works": []
+  },
+  {
+    "slug": "ppss-ai-festival-booth",
+    "date": "2026-12-05",
+    "outlet": ["ㅍㅍㅅㅅ", "PPSS"],
+    "title": ["큐브베리, AI 페스티벌서 AI 웹드라마 제작 체험 부스 운영", "CUBEBERRY to run an AI web drama booth at the AI festival"],
+    "summary": ["전국민 AI 페스티벌 참가 소식과 체험 내용을 전했습니다.", "On CUBEBERRY joining the National AI Festival."],
+    "url": "https://www.ppss.kr/news/articleView.html?idxno=325046",
+    "index": false,
+    "sameStory": "news1-ai-festival-booth",
+    "works": []
+  },
+  {
+    "slug": "ppss-ai-drama-premiere",
+    "date": "2026-11-28",
+    "outlet": ["ㅍㅍㅅㅅ", "PPSS"],
+    "title": ["지상파 PD들이 만든 AI 드라마 4편 첫선…“제작비 걱정 없이 하고 싶은 이야기 했다”", "Four AI dramas by network TV directors premiere"],
+    "summary": ["서울영화센터에서 처음 공개한 AI 웹드라마 4편의 쇼케이스 현장을 전했습니다.", "From the showcase premiere of four AI web dramas at Seoul Film Center."],
+    "more": ["2026년 11월 27일 서울영화센터에서 열린 쇼케이스를 다룬 현장 기사입니다. 지상파 출신 감독들이 연출한 AI 웹드라마 4편과 함께, 큐브베리가 일본 텔레팩, 메가히트픽처스와 후속 개발 업무협약을 맺은 소식을 전했습니다.", "A report from the showcase at Seoul Film Center on 27 November 2026. It covers the four AI web dramas by former network directors and CUBEBERRY’s follow-up development MoUs with Japan’s TELEPACK and Megahit Pictures."],
+    "url": "https://www.ppss.kr/news/articleView.html?idxno=323547",
+    "index": true,
+    "post": "kocca-ai-web-drama-showcase",
+    "works": ["iel-in-wonderland", "cold-sight", "division-0", "mokguryeong-police-post"]
+  },
+  {
+    "slug": "ppss-ai-drama-announcement",
+    "date": "2026-11-18",
+    "outlet": ["ㅍㅍㅅㅅ", "PPSS"],
+    "title": ["‘추노’ 곽정환·‘제빵왕 김탁구’ 이정섭 감독, AI 드라마 연출…27일 서울영화센터서 4편 첫 공개", "Directors Kwak Jung-hwan and Lee Jung-sub take on AI drama; four titles to premiere on the 27th"],
+    "summary": ["지상파 출신 감독들이 연출한 AI 웹드라마 4편의 공개 일정을 알렸습니다.", "Announcing the premiere of four AI web dramas by former network directors."],
+    "url": "https://www.ppss.kr/news/articleView.html?idxno=321768",
+    "index": false,
+    "sameStory": "ppss-ai-drama-premiere",
+    "post": "kocca-ai-web-drama-showcase",
+    "works": ["iel-in-wonderland", "cold-sight", "division-0", "mokguryeong-police-post"]
+  },
+  {
+    "slug": "danbinews-media-ax",
+    "date": "2026-09-13",
+    "outlet": ["단비뉴스", "Danbi News"],
+    "title": ["‘인공지능 전환’ 시대, 미디어는 어떻게 살아남을까?", "How will media survive the age of AI transformation?"],
+    "summary": ["미디어의 미래 컨퍼런스에서 이진서 대표가 발표한 AI 제작 사례를 다뤘습니다.", "Covers CEO Jinseo Lee’s talk on AI production at the Future of Media Conference."],
+    "more": ["2026년 9월에 열린 미디어의 미래 컨퍼런스를 정리한 기사입니다. 이진서 대표는 KBS 다큐멘터리 〈한국전쟁 이동외상센터〉의 재연 부분을 AI로 만든 사례를 들며, 제작비 때문에 포기했던 기획을 AI로 다시 살릴 수 있다고 설명했습니다.", "A report on the Future of Media Conference held in September 2026. CEO Jinseo Lee used the AI-made reconstructions in KBS’s Korean War Mobile Trauma Center to show how AI can revive projects once dropped for cost."],
+    "url": "https://www.danbinews.com/news/articleView.html?idxno=33766",
+    "index": true,
+    "works": ["korean-war-mobile-trauma-center"]
+  },
+  {
+    "slug": "hankyung-business-byteplus-seedance",
+    "date": "2026-06-18",
+    "outlet": ["한경BUSINESS", "Hankyung Business"],
+    "title": ["엑스콘다, 바이트댄스 B2B 자회사 바이트플러스와 ‘시댄스 2.0’ 계약 체결", "XCONDA signs Seedance 2.0 agreement with BytePlus, ByteDance’s B2B arm"],
+    "summary": ["엑스콘다에서 영상 생성 모델 시댄스 2.0을 쓸 수 있게 한 계약 소식입니다.", "On the agreement bringing the Seedance 2.0 video model to XCONDA."],
+    "more": ["기사에 따르면 큐브베리는 바이트댄스의 기업용 자회사 바이트플러스와 시댄스 2.0 모델 사용 계약을 맺었고, 계약은 2026년 6월 14일부터 적용됐습니다. 이용자는 엑스콘다 안에서 이 모델로 영상을 만들 수 있습니다.", "According to the article, CUBEBERRY signed an agreement with BytePlus, ByteDance’s B2B arm, to use the Seedance 2.0 model, effective 14 June 2026. Users can generate video with the model inside XCONDA."],
+    "url": "https://magazine.hankyung.com/business/article/202606185061b",
+    "index": true,
+    "works": []
+  },
+  {
+    "slug": "dt-xconda-open-event",
+    "date": "2026-03-10",
+    "outlet": ["디지털타임스", "Digital Times"],
+    "title": ["큐브베리, AI 영상제작플랫폼 ‘엑스콘다’ 오픈기념 신규가입자 전원 크레딧 100 무료증정", "CUBEBERRY marks XCONDA launch with free credits for new members"],
+    "summary": ["엑스콘다 출시 기념 행사와 9컷 콘티 도구를 소개했습니다. 당시 행사 내용입니다.", "On the launch offer at the time and the nine-shot storyboard tool."],
+    "more": ["2026년 3월 엑스콘다 출시 기념 행사를 다룬 기사입니다. 한 번에 아홉 컷의 콘티를 만드는 기능도 소개했습니다. 크레딧 지급 조건은 당시 기준이므로 지금 조건은 엑스콘다 허브 공지를 확인해 주세요.", "A March 2026 story on the XCONDA launch offer, which also introduces the nine-shot storyboard feature. The credit terms applied at the time; see the XCONDA Hub for current terms."],
+    "url": "https://www.dt.co.kr/article/12050574",
+    "index": true,
+    "works": []
+  },
+  {
+    "slug": "datanews-xconda-beta",
+    "date": "2026-03-03",
+    "outlet": ["데이터뉴스", "DataNews"],
+    "title": ["큐브베리, AI 영상 제작의 새 표준 ‘엑스콘다’ 런칭", "CUBEBERRY launches XCONDA for AI video production"],
+    "summary": ["엑스콘다의 글로벌 베타 시작을 알렸습니다.", "On the start of XCONDA’s global beta."],
+    "more": ["엑스콘다는 2026년 3월 글로벌 베타 서비스를 시작했습니다. 기사는 큐브베리가 개발한 AI 도구 8종과 외부 영상 모델을 한곳에서 쓰는 제작 서비스라고 소개했습니다.", "XCONDA entered global beta in March 2026. The article describes it as a production service combining eight in-house AI tools with third-party video models."],
+    "url": "https://datanews.co.kr/news/article.html?no=143597",
+    "index": true,
+    "works": []
+  },
+  {
+    "slug": "techworld-xconda-beta",
+    "date": "2026-03-03",
+    "outlet": ["테크월드", "Techworld"],
+    "title": ["큐브베리, AI 영상 제작 플랫폼 ‘엑스콘다’ 런칭", "CUBEBERRY launches AI video production platform XCONDA"],
+    "summary": ["자체 도구와 외부 영상 모델을 한곳에서 쓰는 구성을 소개했습니다.", "On combining in-house tools and third-party video models in one place."],
+    "url": "https://www.epnc.co.kr/news/articleView.html?idxno=329235",
+    "index": false,
+    "sameStory": "datanews-xconda-beta",
+    "works": []
+  },
+  {
+    "slug": "hankyung-aiconda-mvp",
+    "date": "2025-10-01",
+    "outlet": ["한국경제", "Hankyung"],
+    "title": ["큐브베리, 관리형 품질 보증 AI 콘텐츠 제작 플랫폼 ‘에이콘다’ MVP 출시", "CUBEBERRY releases MVP of Aiconda, a managed AI content production platform"],
+    "summary": ["전문가가 기획부터 납품까지 관리하는 에이콘다의 첫 버전을 소개했습니다.", "On the first version of Aiconda, with experts managing projects through delivery."],
+    "more": ["에이콘다(Aiconda)는 전문가가 기획부터 납품까지 관리하는 AI 콘텐츠 제작 서비스로, 2025년 10월 첫 버전을 공개했습니다.", "Aiconda is a managed AI content service in which experts run projects from planning to delivery. Its first version was released in October 2025."],
+    "url": "https://www.hankyung.com/article/202509307648O",
+    "index": true,
+    "works": []
+  },
+  {
+    "slug": "worldtoday-startup-ir-challenge",
+    "date": "2025-07-16",
+    "outlet": ["월드투데이", "World Today"],
+    "title": ["큐브베리, 2025 스타트업 IR 챌린지 장려상 수상", "CUBEBERRY wins commendation at the 2025 Startup IR Challenge"],
+    "summary": ["광주정보문화산업진흥원이 연 스타트업 투자 챌린지 수상 소식입니다.", "On the award at the startup investment challenge held in Gwangju."],
+    "more": ["큐브베리는 2025년 7월 광주정보문화산업진흥원이 연 스타트업 IR 챌린지에서 장려상을 받았습니다. 기사는 여러 사람이 말하는 장면의 입 모양을 맞추는 AI 기술 싱크업(SyncUp)도 소개했습니다.", "CUBEBERRY received a commendation at the 2025 Startup IR Challenge hosted by GICON in Gwangju in July 2025. The article also introduces SyncUp, its multi-speaker AI lip-sync technology."],
+    "url": "https://www.iworldtoday.com/news/articleView.html?idxno=420371",
+    "index": true,
+    "works": []
+  },
+  {
+    "slug": "ilovecharacter-ceo-interview",
+    "date": "2025-05-05",
+    "outlet": ["아이러브캐릭터", "I Love Character"],
+    "title": ["큐브베리 이진서 대표, 적은 제작비로 좋은 작품 만드는 환경 꿈꿔요", "Interview: CUBEBERRY CEO Jinseo Lee on making good work on smaller budgets"],
+    "summary": ["AI 애니메이션 〈전설의 고향: 구미호〉 제작 과정을 이야기한 인터뷰입니다.", "An interview on making the AI animation Hometown Legends: Gumiho."],
+    "more": ["이진서 대표가 KBS1에서 방송한 AI 애니메이션 〈전설의 고향: 구미호〉를 만든 과정과, 움직임과 일관성에서 느낀 AI 제작의 한계, 앞으로의 계획을 이야기했습니다.", "CEO Jinseo Lee talks about making Hometown Legends: Gumiho, the AI animation aired on KBS1, the limits of AI in motion and consistency, and what comes next."],
+    "url": "https://ilovecharacter.com/news/newsview.php?ncode=1065582456397724",
+    "index": true,
+    "works": ["hometown-legends-gumiho"]
+  },
+  {
+    "slug": "sportskhan-gumiho",
+    "date": "2025-05-03",
+    "outlet": ["스포츠경향", "Sports Kyunghyang"],
+    "title": ["‘전설의 고향-구미호’ 16년 만의 재탄생! 국내 최초 AI 방송 애니메이션 어린이날 공개", "Hometown Legends: Gumiho returns after 16 years as an AI broadcast animation"],
+    "summary": ["KBS와 큐브베리 등 3사가 함께 만든 AI 애니메이션의 방송 소식입니다.", "On the AI animation co-produced by KBS, CUBEBERRY and a third partner."],
+    "more": ["〈전설의 고향: 구미호〉는 KBS와 큐브베리, 내스타일이 함께 만든 AI 애니메이션으로, 2025년 5월 어린이날 특집으로 방송했습니다.", "Hometown Legends: Gumiho is an AI animation co-produced by KBS, CUBEBERRY and Naestyle, aired as a Children’s Day special in May 2025."],
+    "url": "https://sports.khan.co.kr/article/202505030413003",
+    "index": true,
+    "works": ["hometown-legends-gumiho"]
+  },
+  {
+    "slug": "slist-gumiho",
+    "date": "2025-05-02",
+    "outlet": ["싱글리스트", "Single List"],
+    "title": ["‘전설의 고향-구미호’, 애니 재탄생…어린이날 KBS 방영", "Hometown Legends: Gumiho reborn as animation, airing on KBS on Children’s Day"],
+    "summary": ["어린이날 KBS에서 방송한 〈전설의 고향: 구미호〉를 소개했습니다.", "Introducing Hometown Legends: Gumiho, aired on KBS on Children’s Day."],
+    "url": "https://www.slist.kr/news/articleView.html?idxno=640072",
+    "index": false,
+    "sameStory": "sportskhan-gumiho",
+    "works": ["hometown-legends-gumiho"]
+  },
+  {
+    "slug": "ekn-matchfy-launch",
+    "date": "2024-06-10",
+    "outlet": ["에너지경제신문", "Energy Economy News"],
+    "title": ["AI커플 매칭 서비스 ‘매치파이’ 출시", "AI couple-matching service Matchfy launches"],
+    "summary": ["큐브베리가 2024년에 선보인 매칭 서비스의 베타 출시 소식입니다.", "On the 2024 beta of CUBEBERRY’s matching service."],
+    "url": "https://m.ekn.kr/view.php?key=20240610001420193",
+    "index": false,
+    "works": []
+  }
+]

@@ -238,7 +238,7 @@ export const footerGroups = [
   {
     title: "소식",
     href: "#news",
-    lines: ["공지 · 언론·홍보 · 인사이트", "미디어 키트"],
+    lines: ["공지 · 언론·홍보 · 블로그", "미디어 키트"],
   },
 ];
 
@@ -248,7 +248,7 @@ export const businessServices = [
     num: "01",
     title: "영상 제작",
     desc: "드라마 한 편부터 다큐멘터리의 한 장면, 제품을 알리는 브랜드 필름까지 필요한 범위를 정해 제작합니다.",
-    proof: "비치오네 주얼리 · 지메틱 AI 브랜드 필름",
+    proof: "KBS 다큐멘터리 〈성물〉 · KOCCA AI 웹드라마 4편",
     cta: "제작 일정 문의",
   },
   {
@@ -384,7 +384,7 @@ export const works: Work[] = [
     category: "AI ANIMATION SERIES",
     year: "2025",
     description:
-      "KBS1 어린이날 특집으로 방영된 AI 애니메이션. K-호러 원조 설화를 AI로 재해석해 REBOOT 티저·파일럿까지 완성했습니다.",
+      "KBS1 어린이날 특집으로 방영된 AI 애니메이션. K-호러 원조 설화를 AI로 재해석했습니다. 후속 REBOOT는 기획개발 중입니다.",
     thumbnailUrl: "images/still-gumiho.jpg",
     tags: ["KBS1 방영", "국내 최초 AI 활용", "시즌제 기획"],
   },
@@ -415,33 +415,6 @@ export const works: Work[] = [
       "EV 모터용 희토류 영구자석 소재의 정제·금속화·자성화 공정을 모션그래픽으로 시각화해 고효율·고출력·내열성의 가치를 전달했습니다.",
     thumbnailUrl: "portfolio_thumbs/flow-15.jpg",
     tags: ["PLANNING", "ART DIRECTION", "EDITING", "MOTION"],
-  },
-  {
-    title: "비치오네 AI 브랜드 필름",
-    category: "BRAND FILM",
-    year: "2026",
-    description:
-      "주얼리 브랜드 비치오네의 공식 브랜드 필름입니다. 생성형 AI로 브랜드의 감성과 메시지를 담았습니다.",
-    thumbnailUrl: "portfolio_thumbs/flow-16.jpg",
-    tags: ["PLANNING", "AI GENERATION", "ART DIRECTION", "EDITING"],
-  },
-  {
-    title: "지메틱 AI 브랜드 필름",
-    category: "BRAND FILM",
-    year: "2026",
-    description:
-      "1929년 독일 뢰네에서 시작된 하이엔드 주방가구 브랜드 지메틱의 히스토리를 담았습니다.",
-    thumbnailUrl: "portfolio_thumbs/flow-17.jpg",
-    tags: ["PLANNING", "AI GENERATION", "SHOOTING", "EDITING"],
-  },
-  {
-    title: "셀렉스 릴렉스 샷 윤가이편",
-    category: "ADVERTISING",
-    year: "2024",
-    description:
-      "직장인의 스트레스 상황을 코믹하게 그리고 릴렉스 샷으로 해소되는 과정을 위트 있게 담았습니다.",
-    thumbnailUrl: "portfolio_thumbs/flow-18.jpg",
-    tags: ["PLANNING", "DIRECTING", "PRODUCTION"],
   },
   {
     title: "빈센트 의원 인터뷰",

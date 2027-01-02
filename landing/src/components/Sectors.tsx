@@ -8,7 +8,7 @@ import { useI18n } from "@/i18n/LanguageContext";
  * E안은 배경 스틸 위에 그라디언트를 깔아 글자를 얹는 큰 카드 두 장이다.
  */
 export function Sectors() {
-  const { t } = useI18n();
+  const { t, asset } = useI18n();
 
   return (
     <section id="sectors" className="section">
@@ -23,7 +23,7 @@ export function Sectors() {
                 className="group relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-[4px] border border-line bg-void text-paper no-underline"
               >
                 <img
-                  src={sector.image}
+                  src={asset(sector.image)}
                   alt=""
                   loading="lazy"
                   decoding="async"

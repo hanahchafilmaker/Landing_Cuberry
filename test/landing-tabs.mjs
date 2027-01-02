@@ -62,8 +62,8 @@ const text = (node) => node?.textContent.replace(/\s+/g, " ").trim() ?? "";
 /** 탭 버튼은 숫자(01)와 이름이 붙어 있어(textContent 는 "01회사") 공백을 지우고 비교한다 */
 const flat = (value) => String(value ?? "").replace(/\s+/g, "");
 
-/** 랜딩을 실제로 띄운다. language·주소(hash 포함)·CMS 값만 바꿔 첫 화면을 재현한다. */
-async function renderLanding({ language = "ko-KR", hash = "", search = "", cms = null } = {}) {
+/** 랜딩을 실제로 띄운다. 주소(route 는 "" 또는 "en/", hash)·CMS 값만 바꿔 첫 화면을 재현한다. */
+async function renderLanding({ route = "", hash = "", cms = null } = {}) {
   const virtualConsole = new VirtualConsole();
   virtualConsole.on("jsdomError", (error) => {
     if (!/Could not load|Not implemented: navigation|Not implemented: window\.scroll/.test(error.message)) console.error(error);
@@ -71,13 +71,13 @@ async function renderLanding({ language = "ko-KR", hash = "", search = "", cms =
   const dom = new JSDOM(
     '<!doctype html><html lang="ko" data-cms-native="1"><head><meta name="description" content="" /><title>·</title></head><body><div id="root"></div></body></html>',
     {
-      url: `${OFFICIAL}${search}${hash}`,
+      url: `${OFFICIAL}${route}${hash}`,
       runScripts: "dangerously",
       pretendToBeVisual: true,
       virtualConsole,
       beforeParse(window) {
-        Object.defineProperty(window.navigator, "language", { value: language, configurable: true });
-        Object.defineProperty(window.navigator, "languages", { value: [language], configurable: true });
+        Object.defineProperty(window.navigator, "language", { value: "ko-KR", configurable: true });
+        Object.defineProperty(window.navigator, "languages", { value: ["ko-KR"], configurable: true });
         window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
         window.scrollTo = () => {};
         window.open = () => null;
@@ -171,7 +171,7 @@ console.log("\n[4] 상단 메뉴·본문 앵커 — 숨은 탭의 섹션이면 �
 
 console.log("\n[5] 영어 화면 — 탭 이름도 영어");
 {
-  const dom = await renderLanding({ language: "en-US", search: "?lang=en" });
+  const dom = await renderLanding({ route: "en/" });
   const { document } = dom.window;
   await until("영어 적용", () => document.documentElement.getAttribute("lang") === "en");
   expect("탭 이름", tabs(document).map(text).map(flat), TABS.map((tab, index) => flat(`0${index + 1} ${tab.en}`)));
@@ -249,6 +249,38 @@ console.log("\n[9] 고정 배치 — 헤더 아래에 붙고, 이동한 섹션�
   const { document } = dom.window;
   expect("탭 바에 측정용 표식(data-tabbar)", Boolean(document.querySelector("[data-tabbar]")), true);
   expect("탭 바가 본문 첫 요소", document.getElementById("main-content").firstElementChild.hasAttribute("data-tabbar"), true);
+  dom.window.close();
+}
+
+console.log("\n[11] 소식 — 탭 4개, 공지 세부 분류, 최신순, 글마다의 주소");
+for (const [route, labels, noticeLabels] of [
+  ["", ["전체", "공지", "언론·홍보", "블로그"], ["전체", "큐브베리 공지", "XCONDA 공지"]],
+  ["en/", ["All", "Notices", "Press", "Blog"], ["All", "CUBEBERRY Notices", "XCONDA Notices"]],
+]) {
+  const dom = await renderLanding({ route });
+  const { document } = dom.window;
+  const nameOf = (node) => node.firstChild.textContent;
+  const rows = () => [...document.querySelectorAll("[data-news-list] a")];
+  const click = async (selector) => { document.querySelector(selector).click(); await sleep(30); };
+  expect(`/${route} 탭 이름`, [...document.querySelectorAll("[data-news-tab]")].map(nameOf), labels);
+  const dates = rows().map((row) => row.querySelector("time").dateTime);
+  expect("최신 날짜순", dates, [...dates].sort().reverse());
+  expect("처음에는 10개만 보이고 나머지 주소도 HTML 에 있음", [rows().filter((row) => !row.hidden).length, rows().length > 10], [10, true]);
+  await click("[data-news-more]");
+  expect("더 보기 → 모두 보임", rows().every((row) => !row.hidden), true);
+  await click('[data-news-tab="notice"]');
+  expect("공지 세부 분류", [...document.querySelectorAll("[data-notice-tab]")].map(nameOf), noticeLabels);
+  const total = rows().length;
+  await click('[data-notice-tab="notice"]');
+  const own = rows();
+  expect("큐브베리 공지는 우리 쪽으로", own.length > 0 && own.every((row) => /^news\/[a-z0-9-]+\/$/.test(row.getAttribute("href"))), true);
+  const ownCount = own.length;
+  await click('[data-notice-tab="xnotice"]');
+  expect("XCONDA 공지는 허브 원문으로", rows().every((row) => row.href.startsWith("https://hub.xconda.ai/notice/") && row.target === "_blank"), true);
+  expect("두 분류의 합 = 공지 전체", ownCount + rows().length, total);
+  await click('[data-news-tab="blog"]');
+  expect("블로그는 허브 원문으로", rows().every((row) => row.href.startsWith("https://hub.xconda.ai/post/")), true);
+  expect("작품 소개 쪽 10개로 가는 링크", document.querySelectorAll('[data-work-pages] a[href^="works/"][href$="/"]').length, 11);
   dom.window.close();
 }
 

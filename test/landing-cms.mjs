@@ -430,8 +430,8 @@ console.log("\n[landing Drive] 첫 장면이 검은 영상은 검은 사각형 �
     if (Date.now() - startedAt > 5000) break;
     await sleep(25);
   }
-  // 광고 탭 = 기본 CMS 광고 작품 + 검은 첫 장면의 드라이브 영상
-  expect("검은 썸네일 카드가 그려짐", blankDoc.querySelectorAll("#works article").length, 4);
+  // 광고 탭 = 검은 첫 장면의 드라이브 영상 하나 (기본 광고 작품 3편은 2027-01-02 에 홈페이지에서 뺐다)
+  expect("검은 썸네일 카드가 그려짐", blankDoc.querySelectorAll("#works article").length, 1);
   const blankCard = [...blankDoc.querySelectorAll("#works article")].find((node) => text(node.querySelector("h3")) === "Black Opening");
   expect("검은 썸네일 대체 카드", Boolean(blankCard?.querySelector("[data-blank-thumb]")), true);
   expect("검은 썸네일에는 사진을 그리지 않음", Boolean(blankCard?.querySelector("img")), false);
@@ -571,8 +571,8 @@ console.log("\n[landing Drive] 광고 탭에서 KOSHA 칩을 고르면 KOSHA 작
   const adContent = {
     settings: {}, services: [], team: [], faqs: [],
     portfolio: [
-      { id: 601, title: "비치오네 AI 브랜드 필름", category: "BRAND FILM", year: "2026", description: "브랜드 필름", thumbnailUrl: "https://example.com/a.jpg", tags: "PLANNING, AI GENERATION", source: "works" },
-      { id: 602, title: "셀렉스 릴렉스 샷 윤가이편", category: "ADVERTISING", year: "2024", description: "광고", thumbnailUrl: "https://example.com/b.jpg", tags: "PLANNING", source: "works" },
+      { id: 601, title: "샘플 주얼리 AI 브랜드 필름", category: "BRAND FILM", year: "2026", description: "브랜드 필름", thumbnailUrl: "https://example.com/a.jpg", tags: "PLANNING, AI GENERATION", source: "works" },
+      { id: 602, title: "샘플 음료 광고", category: "ADVERTISING", year: "2024", description: "광고", thumbnailUrl: "https://example.com/b.jpg", tags: "PLANNING", source: "works" },
       { id: 603, title: "미국 광고 RERE", category: "ADVERTISING · ATTACHED REEL", year: "2026", description: "광고", thumbnailUrl: "https://example.com/c.jpg", tags: "4K", source: "works" },
     ],
   };
@@ -616,11 +616,11 @@ console.log("\n[landing Drive] 광고 탭에서 KOSHA 칩을 고르면 KOSHA 작
     if (Date.now() - tabStart > 5000) throw new Error("광고 탭 렌더 시간 초과");
     await sleep(25);
   }
-  expect("광고 전체 = 어드민 작품 + 드라이브", adTitles().sort(), ["Kosha da Vinci Mona Lisa", "Kosha Van Gogh", "Scan Pang Commercial", "미국 광고 RERE", "비치오네 AI 브랜드 필름", "셀렉스 릴렉스 샷 윤가이편"].sort());
+  expect("광고 전체 = 어드민 작품 + 드라이브", adTitles().sort(), ["Kosha da Vinci Mona Lisa", "Kosha Van Gogh", "Scan Pang Commercial", "미국 광고 RERE", "샘플 주얼리 AI 브랜드 필름", "샘플 음료 광고"].sort());
   adWorks().querySelector('[data-chip="KOSHA"]').click();
   await until("KOSHA 칩", () => adTitles().length === 2);
   expect("KOSHA 칩에는 KOSHA 작품만", adTitles().sort(), ["Kosha da Vinci Mona Lisa", "Kosha Van Gogh"].sort());
-  expect("브랜드 필름이 섞이지 않음", adTitles().includes("비치오네 AI 브랜드 필름"), false);
+  expect("브랜드 필름이 섞이지 않음", adTitles().includes("샘플 주얼리 AI 브랜드 필름"), false);
   expect("미국 광고 RERE 도 섞이지 않음", adTitles().includes("미국 광고 RERE"), false);
   adWorks().querySelector('[data-chip]:not([data-chip="KOSHA"])')?.click();
   await sleep(120);

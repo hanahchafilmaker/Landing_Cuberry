@@ -23,6 +23,7 @@ import { Contact } from "./components/Contact";
 import { Services } from "./components/Services";
 import { Newsroom } from "./components/Newsroom";
 import { Footer } from "./components/Footer";
+import { LangSuggest } from "./components/LangSuggest";
 import { LegalDialog } from "./components/LegalDialog";
 
 /**
@@ -32,7 +33,7 @@ import { LegalDialog } from "./components/LegalDialog";
  *   작품      · 작품(CMS) → 팀 → 제작 구조
  *   사업      · 서비스(영상 제작·교육·공공) → 제작 상품
  *   제작 기술 · XCONDA(Flex Board·TURN·Blocking Board)
- *   소식      · 뉴스룸(공지·언론·인사이트·미디어 키트)
+ *   소식      · 뉴스룸(공지·언론·홍보·블로그) → 미디어 키트
  *   문의      · FAQ → 문의 폼
  *
  * 탭 구성은 landing/src/tabs/config.ts 한 곳에서 관리하고,
@@ -97,6 +98,7 @@ function Landing() {
       </main>
       <Footer />
       <LegalDialog />
+      <LangSuggest />
       <p className="sr-only" aria-live="polite">
         {t("현재 탭: {tab}", { tab: t(TABS.find((tab) => tab.id === active)?.label ?? "") })}
       </p>

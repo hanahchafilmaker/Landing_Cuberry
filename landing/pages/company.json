@@ -1,0 +1,55 @@
+{
+  "updated": "2027-01-02",
+  "facts": [
+    {
+      "label": ["회사 이름", "Company name"],
+      "value": ["주식회사 큐브베리 (CUBEBERRY Co., Ltd.)", "CUBEBERRY Co., Ltd. (주식회사 큐브베리)"]
+    },
+    {
+      "label": ["대표", "CEO"],
+      "value": ["이진서 (전 KBS 드라마 PD)", "Jinseo Lee, former KBS drama producer"]
+    },
+    {
+      "label": ["설립", "Founded"],
+      "value": ["2023년 8월", "August 2023"]
+    },
+    {
+      "label": ["본사", "Headquarters"],
+      "value": ["전남광주통합특별시 동구 금남로 193-12, 301호 (61472)", "Suite 301, 193-12 Geumnam-ro, Dong-gu, Jeonnam-Gwangju 61472, Republic of Korea"]
+    },
+    {
+      "label": ["하는 일", "What we do"],
+      "value": ["AI 드라마와 방송·브랜드 영상 제작, AI 제작 실무 교육, 공공 콘텐츠 사업 운영", "AI drama, broadcast and brand film production; hands-on AI training; public content programmes"]
+    },
+    {
+      "label": ["개발한 도구", "Product"],
+      "value": ["엑스콘다(XCONDA): 대본 정리, 360° 배경, 인물 동선과 카메라를 설계하는 AI 영상 제작 도구", "XCONDA: an AI production tool for storyboards, 360° settings, blocking and camera planning"]
+    },
+    {
+      "label": ["사업자등록번호", "Business registration"],
+      "value": ["480-88-03079", "480-88-03079"]
+    },
+    {
+      "label": ["연락처", "Contact"],
+      "value": ["ceo@cubeberry.ai · 070-8095-2302", "ceo@cubeberry.ai · +82 70 8095 2302"]
+    }
+  ],
+  "faq": [
+    {
+      "q": ["큐브베리는 어떤 회사인가요?", "What is CUBEBERRY?"],
+      "a": ["큐브베리(CUBEBERRY)는 KBS 드라마 PD 출신 이진서 대표가 2023년 8월 설립한 광주 기반 AI 영상 제작사입니다. AI 드라마와 방송·브랜드 영상을 만들고, 제작 도구 엑스콘다(XCONDA)를 직접 개발합니다.", "CUBEBERRY is an AI production studio based in Gwangju, South Korea, founded in August 2023 by former KBS drama producer Jinseo Lee. It makes AI dramas, broadcast and brand films, and develops the production tool XCONDA."]
+    },
+    {
+      "q": ["큐브베리와 엑스콘다(XCONDA)는 어떤 관계인가요?", "How are CUBEBERRY and XCONDA related?"],
+      "a": ["엑스콘다는 큐브베리가 개발하고 운영하는 AI 영상 제작 도구입니다. 큐브베리는 회사 이름이고, 엑스콘다는 제품 이름입니다.", "XCONDA is the AI video production tool developed and operated by CUBEBERRY. CUBEBERRY is the company; XCONDA is the product."]
+    },
+    {
+      "q": ["어떤 방송 작품에 참여했나요?", "Which broadcast programmes has CUBEBERRY worked on?"],
+      "a": ["KBS 작품 3편에 참여했습니다. 〈전설의 고향: 구미호〉(2025년 5월)를 제작했고, 〈한국전쟁 이동외상센터〉(2025년 6월)와 〈성물〉(2026년 3월)의 AI 영상 부분을 만들었습니다.", "Three KBS programmes: Hometown Legends: Gumiho (May 2025), plus the AI sequences in Korean War Mobile Trauma Center (June 2025) and Sacred Relics (March 2026)."]
+    },
+    {
+      "q": ["AI 웹드라마는 무엇을 만들었나요?", "Which AI web dramas has CUBEBERRY produced?"],
+      "a": ["한국콘텐츠진흥원 뉴미디어 신기술 콘텐츠랩에서 〈이상한 나라의 이엘〉, 〈COLD SIGHT〉, 〈DIVISION 0〉, 〈목구령 포도청〉 4편을 공동 제작했습니다. 2026년 11월 27일 쇼케이스에서 공개했습니다.", "Iel in Wonderland, COLD SIGHT, DIVISION 0 and Mokguryeong Police Post, co-produced through KOCCA’s New Media & Technology Content Lab and premiered on 27 November 2026."]
+    }
+  ]
+}

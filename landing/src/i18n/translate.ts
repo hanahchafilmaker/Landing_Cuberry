@@ -7,21 +7,18 @@
 //   3) 사전에 없으면 규칙(금액·길이·특허번호 …)으로 자동 변환
 //   4) 그것도 없으면 한국어 원문 유지 — 화면에서 글자가 사라지지 않는다
 //
-// resolveLanguage() 는 "자동 감지"의 우선순위를 담고 있습니다.
-//   ?lang=  →  저장된 선택(localStorage)  →  브라우저 언어  →  한국어
+// 화면 언어는 주소가 정합니다: `/` 는 한국어, `/en/` 은 영어 (langFromPath).
+//   예전 주소 ?lang=en 과 방문자가 고른 언어는 index.html 의 짧은 스크립트가 /en/ 으로 보냅니다.
 // ─────────────────────────────────────────────────────────────
 import { en, koOnly, rules, type Vars } from "./messages.ts";
 
 export type Lang = "ko" | "en";
 
 export const LANGS: Lang[] = ["ko", "en"];
-export const DEFAULT_LANG: Lang = "ko";
 /** 사용자가 고른 언어를 기억하는 키 (어드민 토큰과 같은 브라우저 저장소) */
 export const LANG_STORAGE_KEY = "cuberry:lang";
 /** 주소로 언어를 지정할 때 쓰는 쿼리 이름: ?lang=en */
 export const LANG_QUERY_KEY = "lang";
-/** 언어가 바뀔 때 쏘는 이벤트 이름 */
-export const LANG_EVENT = "cuberry:lang";
 
 const HANGUL = /[\uAC00-\uD7A3]/;
 const CJK_PUNCT = /[“”‘’]/g;
@@ -110,17 +107,6 @@ export function translate(text: string, lang: Lang, vars?: Vars): string {
   return interpolate(translated ?? original, vars);
 }
 
-export type LanguageSource = "query" | "stored" | "browser" | "default";
-
-export interface LanguageSources {
-  /** location.search — ?lang=en */
-  search?: string;
-  /** localStorage 값 */
-  stored?: string | null;
-  /** navigator.languages (없으면 navigator.language 하나만) */
-  languages?: readonly string[] | null;
-}
-
 export function parseLang(value: string | null | undefined): Lang | null {
   const normalized = String(value ?? "").trim().toLowerCase();
   if (!normalized) return null;
@@ -154,19 +140,18 @@ export function langFromBrowser(languages: readonly string[] | null | undefined)
   return null;
 }
 
-/** 자동 감지 우선순위: 주소 → 저장된 선택 → 브라우저 언어 → 한국어 */
-export function resolveLanguage({
-  search = "",
-  stored = null,
-  languages = null,
-}: LanguageSources = {}): { lang: Lang; source: LanguageSource } {
-  const fromQuery = langFromQuery(search);
-  if (fromQuery) return { lang: fromQuery, source: "query" };
-  const fromStorage = parseLang(stored);
-  if (fromStorage) return { lang: fromStorage, source: "stored" };
-  const fromBrowser = langFromBrowser(languages);
-  if (fromBrowser) return { lang: fromBrowser, source: "browser" };
-  return { lang: DEFAULT_LANG, source: "default" };
+/**
+ * 이 쪽의 언어. 국문은 `/`, 영문은 `/en/` 으로 주소가 나뉘어 있어 주소만 보고 정한다.
+ * (브라우저 언어로 바꾸면 영어 환경으로 접속하는 검색 로봇이 국문 첫 화면을 영문으로 읽는다)
+ */
+export function langFromPath(pathname: string): Lang {
+  return /(?:^|\/)en(?:\/(?:index\.html)?)?$/.test(String(pathname ?? "")) ? "en" : "ko";
+}
+
+/** 같은 쪽의 다른 언어 주소(상대경로). 첫 화면은 `/` 와 `/en/` 두 곳이다. */
+export function langHref(from: Lang, to: Lang): string {
+  if (from === to) return "./";
+  return to === "en" ? "en/" : "../";
 }
 
 /** 브라우저가 알려주는 언어 목록 (없으면 빈 배열) */

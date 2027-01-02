@@ -160,7 +160,7 @@ try {
 
   console.log("\n[7] 공식 도메인(www.cuberry.kr = 저장소가 루트) 시뮬레이션");
   // 커스텀 도메인을 붙이면 Pages 는 저장소를 도메인 루트에서 서빙한다.
-  // 별칭 페이지(/en/ · /kr/)는 상대경로(../)만 쓰므로 여기서도 그대로 풀려야 한다.
+  // 영문 첫 화면(/en/)과 별칭 페이지(/kr/)는 상대경로(../)만 쓰므로 여기서도 그대로 풀려야 한다.
   const apex = makePages("");
   await new Promise((resolve) => apex.listen(APEX_PORT, "127.0.0.1", resolve));
   try {
@@ -169,7 +169,8 @@ try {
     }
     expect("별칭 페이지가 참조하는 정본(/) 도 200", (await head("/", APEX_PORT)).status, 200);
 
-    const aliasRefs = (html) => [...html.matchAll(/\s(?:src|href)\s*=\s*"([^"]+)"/gi)].map((match) => match[1]);
+    // 바깥 주소와 쪽 안 이동(#)은 빼고 이 저장소의 파일만 본다.
+    const aliasRefs = (html) => [...html.matchAll(/\s(?:src|href)\s*=\s*"([^"]+)"/gi)].map((match) => match[1]).filter((value) => !/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(value));
     for (const pathname of ["/en/", "/kr/"]) {
       const { body } = await get(pathname, APEX_PORT);
       const refs = aliasRefs(body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ""));
@@ -180,7 +181,7 @@ try {
         if ((await head(target.pathname, APEX_PORT)).status !== 200) brokenAlias.push(value);
       }
       expect(`${pathname} 깨진 참조`, brokenAlias, []);
-      expect(`${pathname} 가 정본(/?lang=…)으로 연결`, refs.some((value) => value.includes("?lang=")), true);
+      expect(`${pathname} 에서 국문 첫 화면으로 연결`, refs.some((value) => new URL(value, `http://localhost:${APEX_PORT}${pathname}`).pathname === "/"), true);
     }
     expect("apex 랜딩이 참조하는 자산이 루트에서 해결", (await head("/images/og-cover.jpg", APEX_PORT)).status, 200);
   } finally {

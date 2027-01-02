@@ -1,9 +1,9 @@
 // 한영 자동 번역 동작 검증 (jsdom)
 //
-//   [시나리오 A] 한국어 브라우저 → 한국어 화면, KO 선택 상태
-//   [시나리오 B] 영어 브라우저 → 자동으로 영어 화면 (한국어가 남지 않는지 전수 확인)
-//   [시나리오 C] KO/EN 토글 → 화면·<html lang>·제목·주소(?lang=)·저장값이 함께 바뀐다
-//   [시나리오 D] 저장된 선택 > 브라우저 언어, ?lang= > 저장된 선택
+//   [시나리오 A] `/` → 한국어 화면. 브라우저가 영어여도 바뀌지 않고, 영문판 안내만 보인다
+//   [시나리오 B] `/en/` → 영어 화면 (한국어가 남지 않는지 전수 확인)
+//   [시나리오 C] KO/EN 은 서로의 주소로 가는 링크이고, 고른 언어를 기억한다
+//   [시나리오 D] 예전 주소(?lang=en)와 EN 을 골랐던 방문자는 /en/ 으로 옮긴다
 //   [시나리오 E] 어드민에서 저장한 한국어 CMS 값도 사전으로 번역, 사전에 없으면 원문 유지
 //
 // 실행: npm run test:i18n  (jsdom 필요: npm i -D jsdom, 저장소 devDependencies 에 포함)
@@ -70,9 +70,9 @@ function leftoverKorean(document) {
 
 /**
  * 랜딩을 실제로 띄운다.
- * navigator 언어·저장값·주소(?lang=)·어드민 저장값(CMS)을 지정해 첫 화면을 재현한다.
+ * 주소(route 는 "" 또는 "en/")·navigator 언어·저장값·어드민 저장값(CMS)을 지정해 첫 화면을 재현한다.
  */
-async function renderLanding({ language = "ko-KR", stored = null, search = "", cms = null } = {}) {
+async function renderLanding({ route = "", language = "ko-KR", stored = null, cms = null } = {}) {
   const virtualConsole = new VirtualConsole();
   virtualConsole.on("jsdomError", (error) => {
     if (!/Could not load|Not implemented: navigation/.test(error.message)) console.error(error);
@@ -80,13 +80,9 @@ async function renderLanding({ language = "ko-KR", stored = null, search = "", c
   const dom = new JSDOM(
     '<!doctype html><html lang="ko" data-cms-native="1"><head>' +
       '<meta name="description" content="" />' +
-      '<link rel="canonical" href="https://www.cuberry.kr/" />' +
-      '<meta property="og:url" content="https://www.cuberry.kr/" />' +
-      '<meta property="og:locale" content="ko_KR" />' +
-      '<meta property="og:locale:alternate" content="en_US" />' +
       "<title>·</title></head><body><div id=\"root\"></div></body></html>",
     {
-      url: `https://hanahchafilmaker.github.io/Landing_Cuberry/${search}`,
+      url: `https://hanahchafilmaker.github.io/Landing_Cuberry/${route}`,
       runScripts: "dangerously",
       pretendToBeVisual: true,
       virtualConsole,
@@ -117,16 +113,7 @@ const priceDuration = (document) =>
 const footerLine = (document, needle) =>
   [...document.querySelectorAll("footer span")].map(text).find((line) => line.includes(needle)) ?? "";
 const toggle = (document) => document.querySelector("header [data-lang-toggle]");
-/** 검색엔진용 정본(canonical·og:url) 과 공유 언어권(og:locale) */
-const SITE = "https://www.cuberry.kr";
-const canonicalOf = (document) => document.querySelector('link[rel="canonical"]')?.getAttribute("href");
-const ogUrlOf = (document) => document.querySelector('meta[property="og:url"]')?.getAttribute("content");
-const ogLocaleOf = (document) => [
-  document.querySelector('meta[property="og:locale"]')?.getAttribute("content"),
-  document.querySelector('meta[property="og:locale:alternate"]')?.getAttribute("content"),
-];
-
-console.log("\n[i18n] A. 한국어 브라우저 → 한국어 화면");
+console.log("\n[i18n] A. `/` → 한국어 화면");
 {
   const dom = await renderLanding({ language: "ko-KR" });
   const { document } = dom.window;
@@ -135,17 +122,21 @@ console.log("\n[i18n] A. 한국어 브라우저 → 한국어 화면");
   expect("문의 폼 라벨", text(document.querySelector('#contact label span')), "문의 유형 *");
   expect("<html lang>", document.documentElement.getAttribute("lang"), "ko");
   expect("제목에 국문 브랜드", document.title.includes("큐브베리"), true);
-  expect("KO 버튼이 선택됨", toggle(document)?.querySelector('[lang="ko"]')?.getAttribute("aria-pressed"), "true");
-  expect("EN 버튼은 미선택", toggle(document)?.querySelector('[lang="en"]')?.getAttribute("aria-pressed"), "false");
-  expect("canonical = 국문 정본", canonicalOf(document), `${SITE}/`);
-  expect("og:url = 국문 정본", ogUrlOf(document), `${SITE}/`);
-  expect("og:locale = ko_KR · en_US", ogLocaleOf(document), ["ko_KR", "en_US"]);
+  expect("KO 버튼이 선택됨", toggle(document)?.querySelector('[lang="ko"]')?.getAttribute("aria-current"), "true");
+  expect("EN 버튼은 미선택", toggle(document)?.querySelector('[lang="en"]')?.hasAttribute("aria-current"), false);
+  expect("한국어 방문자에게는 영문판 안내가 없음", document.body.textContent.includes("View in English"), false);
   dom.window.close();
+
+  // 검색 로봇도 영어 환경(en-US)으로 접속한다. 브라우저 언어로 화면을 바꾸면 국문 첫 화면이 색인에서 빠진다.
+  const visitor = await renderLanding({ language: "en-US" });
+  expect("영어 브라우저여도 `/` 는 한국어", navLabels(visitor.window.document)[0], "회사");
+  expect("영어권 방문자에게 영문판 안내", visitor.window.document.body.textContent.includes("View in English"), true);
+  visitor.window.close();
 }
 
-console.log("\n[i18n] B. 영어 브라우저 → 자동으로 영어 화면");
+console.log("\n[i18n] B. `/en/` → 영어 화면");
 {
-  const dom = await renderLanding({ language: "en-US" });
+  const dom = await renderLanding({ route: "en/" });
   const { document } = dom.window;
   expect("내비 메뉴", navLabels(document).slice(0, 6), ["Company", "Work", "Services", "Technology", "News", "Contact"]);
   expect("히어로 상담 CTA", text(document.querySelector('#top a[href="#contact"]')), "Discuss a project");
@@ -171,7 +162,7 @@ console.log("\n[i18n] B. 영어 브라우저 → 자동으로 영어 화면");
   expect("숫자 요약 라벨", document.querySelector('section[aria-label="Key numbers"]') !== null, true);
   expect("특허 상태", text(document.querySelector("#patents article span")), "Registered");
   expect("특허 번호 규칙 변환", text(document.querySelector("#patents article span.font-mono.text-mute")), "No. 10-3036790");
-  const provisional = document.querySelector('#patents article a[href="images/patent-provisional.webp"]')?.closest("article");
+  const provisional = document.querySelector('#patents article a[href="../images/patent-provisional.webp"]')?.closest("article");
   expect("가출원 상태와 서류 날짜 번역", text(provisional).includes("Provisional application") && text(provisional).includes("Document date · 2025.02.26"), true);
   expect("증빙 이미지 확대 링크 번역", provisional?.querySelector("a")?.getAttribute("aria-label")?.startsWith("View the evidence image for "), true);
   expect("상품 이름", text(document.querySelector("#pricing article h3")), "Short-form AI ad");
@@ -179,64 +170,47 @@ console.log("\n[i18n] B. 영어 브라우저 → 자동으로 영어 화면");
   expect("길이 규칙 변환", priceDuration(document), "15s · up to 5 cuts");
   expect("FAQ 질문", text(document.querySelector("#faq button[aria-expanded] span.flex-1")), "Can you deliver a polished video without live-action shooting?");
   expect("문의 폼 라벨", text(document.querySelector('#contact label span')), "Inquiry type *");
-  expect("푸터 법인 정보", footerLine(document, "CEO"), "CUBEBERRY Inc. · CEO Lee Jin-seo");
+  expect("푸터 법인 정보", footerLine(document, "CEO"), "CUBEBERRY Co., Ltd. · CEO Lee Jin-seo");
   expect("<html lang>", document.documentElement.getAttribute("lang"), "en");
   expect("제목", document.title, "CUBEBERRY | AI dramas and brand films by broadcast professionals");
-  expect("EN 버튼이 선택됨", toggle(document)?.querySelector('[lang="en"]')?.getAttribute("aria-pressed"), "true");
+  expect("EN 버튼이 선택됨", toggle(document)?.querySelector('[lang="en"]')?.getAttribute("aria-current"), "true");
   expect("번역되지 않은 한국어가 없음", leftoverKorean(document), []);
-  expect("주소에는 아직 언어 파라미터가 없음", dom.window.location.search, "");
-  // 브라우저 언어로 영어가 되어도 주소는 `/` 이므로 정본도 `/` 를 유지한다.
-  // (정본이 화면 언어를 따라가면 영어 브라우저로 들어온 크롤러가 국문 홈을 `/?lang=en` 으로 넘겨버린다.)
-  expect("canonical 은 주소를 따름(/)", canonicalOf(document), `${SITE}/`);
-  expect("og:locale 은 화면 언어(en_US)", ogLocaleOf(document), ["en_US", "ko_KR"]);
+  const sources = [...document.querySelectorAll("#root img")].map((node) => node.getAttribute("src") || "");
+  expect("/en/ 에서도 그림 경로가 저장소 루트를 가리킴", sources.filter((src) => /^(?:images|portfolio_thumbs|team_portraits)\//.test(src)), []);
   dom.window.close();
 }
 
-console.log("\n[i18n] C. KO/EN 토글 → 화면·언어 속성·주소·저장값이 함께 바뀐다");
-{
-  const dom = await renderLanding({ language: "ko-KR" });
+console.log("\n[i18n] C. KO/EN 은 서로의 주소로 가는 링크");
+for (const [route, lang, koHref, enHref] of [["", "ko", "./", "en/"], ["en/", "en", "../", "./"]]) {
+  const dom = await renderLanding({ route });
   const { document } = dom.window;
-  const en = toggle(document).querySelector('[lang="en"]');
-  en.click();
-  await until("영어 전환", () => text(document.querySelector("#history h2")) === "Milestones");
-  expect("내비 메뉴", navLabels(document).slice(0, 2), ["Company", "Work"]);
-  expect("<html lang>", document.documentElement.getAttribute("lang"), "en");
-  expect("제목", document.title, "CUBEBERRY | AI dramas and brand films by broadcast professionals");
-  expect("주소에 ?lang=en", dom.window.location.search, "?lang=en");
-  expect("선택 저장", dom.window.localStorage.getItem("cuberry:lang"), "en");
-  expect("영어 화면에 한국어 없음", leftoverKorean(document), []);
-  // 영문은 별도 정본을 가진다 — canonical 이 `/` 로 남으면 구글이 영문을 국문 중복으로 보고 색인하지 않는다.
-  expect("canonical = 영문 정본", canonicalOf(document), `${SITE}/?lang=en`);
-  expect("og:url = 영문 정본", ogUrlOf(document), `${SITE}/?lang=en`);
-  expect("og:locale = en_US · ko_KR", ogLocaleOf(document), ["en_US", "ko_KR"]);
-
-  const ko = toggle(document).querySelector('[lang="ko"]');
-  ko.click();
-  await until("한국어 복귀", () => text(document.querySelector("#history h2")) === "연혁");
-  expect("<html lang> 되돌림", document.documentElement.getAttribute("lang"), "ko");
-  expect("주소 ?lang=ko", dom.window.location.search, "?lang=ko");
-  expect("선택 저장", dom.window.localStorage.getItem("cuberry:lang"), "ko");
-  // 국문 정본은 `/?lang=ko` 가 아니라 `/` 하나로 모은다(사이트맵·hreflang 과 동일).
-  expect("canonical 은 국문 정본(/)으로 복귀", canonicalOf(document), `${SITE}/`);
-  expect("og:locale = ko_KR · en_US", ogLocaleOf(document), ["ko_KR", "en_US"]);
+  const link = (value) => toggle(document).querySelector(`[lang="${value}"]`);
+  expect(`/${route} 의 KO · EN 링크`, [link("ko").getAttribute("href"), link("en").getAttribute("href")], [koHref, enHref]);
+  dom.window.location.hash = "#works";
+  const other = lang === "ko" ? "en" : "ko";
+  link(other).addEventListener("click", (event) => event.preventDefault()); // jsdom 은 쪽 이동을 못 한다
+  link(other).click();
+  expect("고른 언어를 기억", dom.window.localStorage.getItem("cuberry:lang"), other);
+  expect("보던 탭을 그대로 넘김", new URL(link(other).href).hash, "#works");
   dom.window.close();
 }
 
-console.log("\n[i18n] D. 우선순위 — 주소 > 저장값 > 브라우저 언어");
+console.log("\n[i18n] D. 예전 주소와 기억한 언어 → /en/ 으로 이동 (index.html 의 짧은 스크립트)");
 {
-  const stored = await renderLanding({ language: "en-US", stored: "ko" });
-  expect("저장된 한국어가 브라우저(영어)보다 우선", navLabels(stored.window.document)[0], "회사");
-  stored.window.close();
-
-  const query = await renderLanding({ language: "ko-KR", stored: "ko", search: "?lang=en" });
-  expect("주소의 ?lang=en 이 저장값보다 우선", navLabels(query.window.document)[0], "Company");
-  expect("주소로 지정한 언어도 기억됨", query.window.localStorage.getItem("cuberry:lang"), "en");
-  expect("?lang=en 으로 들어오면 영문 정본", canonicalOf(query.window.document), `${SITE}/?lang=en`);
-  query.window.close();
-
-  const short = await renderLanding({ language: "en", search: "?lang=ko" });
-  expect("?lang=ko 는 영어 브라우저에서도 한국어", navLabels(short.window.document)[0], "회사");
-  short.window.close();
+  const route = source.match(/<!-- lang-route:start[\s\S]*?<script>([\s\S]*?)<\/script>/)?.[1] ?? "";
+  const visit = (search, stored, hash = "") => {
+    const store = new Map(stored ? [["cuberry:lang", stored]] : []);
+    let moved = null;
+    new Function("location", "localStorage", route)(
+      { search, hash, replace: (to) => { moved = to; } },
+      { getItem: (key) => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) },
+    );
+    return [moved, store.get("cuberry:lang") ?? null];
+  };
+  expect("처음 온 방문자는 그대로", visit("", null), [null, null]);
+  expect("?lang=en → /en/, 보던 위치와 다른 값은 유지", visit("?lang=en&utm=a", null, "#works"), ["en/?utm=a#works", "en"]);
+  expect("EN 을 골랐던 방문자 → /en/", visit("", "en"), ["en/", "en"]);
+  expect("?lang=ko 는 기억한 영어보다 우선", visit("?lang=ko", "en"), [null, "ko"]);
 }
 
 console.log("\n[i18n] E. 어드민 저장값(CMS)도 같은 사전으로 번역");
@@ -249,7 +223,7 @@ console.log("\n[i18n] E. 어드민 저장값(CMS)도 같은 사전으로 번역"
     ],
     services: [{ id: 7, name: "관리형 숏폼", price: "39만원~", duration: "20초 · 6컷" }],
   };
-  const dom = await renderLanding({ language: "en-US", cms });
+  const dom = await renderLanding({ route: "en/", cms });
   const { document } = dom.window;
   expect("CMS 히어로 설명(사전에 없음)은 원문 유지", text(document.querySelector("#top p")), "관리자가 저장한 소개 문장입니다.");
   expect("CMS 문의 CTA는 잘못된 PDF 다운로드 문구를 쓰지 않음", text(document.querySelector('#top a[href="#contact"]')), "Discuss a project");
@@ -266,7 +240,7 @@ console.log("\n[i18n] E. 어드민 저장값(CMS)도 같은 사전으로 번역"
 console.log("\n[i18n] F. 운영 CMS 기본값(server/seed.json)을 그대로 받아도 영어 화면");
 {
   const seed = JSON.parse(readFileSync(path.join(ROOT, "server", "seed.json"), "utf8"));
-  const dom = await renderLanding({ language: "en-US", cms: seed });
+  const dom = await renderLanding({ route: "en/", cms: seed });
   const { document } = dom.window;
   expect("시드 FAQ 질문 번역", text(document.querySelector("#faq button[aria-expanded] span.flex-1")), "Can you deliver a polished video without live-action shooting?");
   expect("시드 상품 이름 번역", text(document.querySelector("#pricing article h3")), "Short-form AI ad");

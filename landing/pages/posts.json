@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "k-ai-startup-pitch-awards-2026",
+    "tabs": ["notice", "press"],
+    "date": "2026-12-22",
+    "modified": "2027-01-02",
+    "kind": ["수상", "Award"],
+    "title": ["큐브베리, K-AI Startup Pitch Awards 장려상 수상", "CUBEBERRY wins Commendation at K-AI Startup Pitch Awards"],
+    "desc": ["큐브베리가 2026년 12월 K-AI Startup Pitch Awards 결선에서 AI 콘텐츠 기업으로서 장려상을 받았습니다.", "CUBEBERRY received the Commendation award at the K-AI Startup Pitch Awards finals in December 2026."],
+    "body": [
+      ["주식회사 큐브베리가 K-AI Startup Pitch Awards 결선에서 AI 콘텐츠 기업으로서 장려상을 받았습니다.", "CUBEBERRY received the Commendation award at the K-AI Startup Pitch Awards finals as an AI content company."],
+      ["큐브베리는 KBS 드라마 PD 출신 이진서 대표가 2023년 8월에 세운 광주 기반 AI 영상 제작사입니다. AI 드라마와 방송 영상을 만들고, 제작 도구 엑스콘다(XCONDA)를 직접 개발합니다.", "CUBEBERRY is an AI production studio based in Gwangju, South Korea, founded in August 2023 by former KBS drama producer Jinseo Lee. It makes AI dramas and broadcast films and develops its own production tool, XCONDA."],
+      ["2026년에는 한국콘텐츠진흥원(KOCCA) 뉴미디어 신기술 콘텐츠랩에서 AI 웹드라마 4편을 제작해 11월 27일 국내 쇼케이스에서 공개했습니다.", "In 2026 it produced four AI web dramas through KOCCA’s New Media & Technology Content Lab and premiered them at a showcase in Seoul on 27 November."]
+    ],
+    "works": []
+  },
+  {
+    "slug": "kdpa-ai-training-cohort-1",
+    "tabs": ["notice"],
+    "date": "2026-12-14",
+    "modified": "2027-01-02",
+    "kind": ["교육", "Training"],
+    "title": ["한국드라마제작사협회 AI 실무 교육 1기 수료 — 현업 PD 33명", "Korea Drama Producers Assoc. AI training, cohort 1 completed — 33 PDs"],
+    "desc": ["한국드라마제작사협회 AI 실무 교육 1기에서 현업 PD 33명이 엑스콘다로 ‘촬영 전 화면 기준 설계’ 4단계를 실습했습니다.", "33 working producers practised a four-step “design the frame before shooting” workflow on XCONDA in cohort 1 of the training."],
+    "body": [
+      ["큐브베리가 진행한 한국드라마제작사협회 AI 실무 교육 1기를 현업 PD 33명이 수료했습니다.", "33 working producers completed cohort 1 of the Korea Drama Producers Association AI training run by CUBEBERRY."],
+      ["교육에서는 ‘촬영 전 화면 기준 설계’라는 4단계 제작 순서를 엑스콘다(XCONDA)로 직접 실습했습니다. 촬영이나 영상 생성에 들어가기 전에 화면의 기준을 먼저 정하는 방법입니다.", "Participants worked through a four-step workflow called “design the frame before shooting” on XCONDA. It sets the visual reference before filming or generating begins."],
+      ["같은 방식의 교육이나 특강이 필요한 기관과 제작사는 교육 대상, 인원, 희망 일정을 적어 문의해 주세요.", "Institutions and studios interested in similar training can contact us with the audience, group size and preferred dates."]
+    ],
+    "works": ["kdpa-ai-training"]
+  },
+  {
+    "slug": "kocca-ai-web-drama-showcase",
+    "tabs": ["press"],
+    "date": "2026-11-27",
+    "modified": "2027-01-02",
+    "kind": ["행사", "Event"],
+    "title": ["KOCCA AI 웹드라마 4편 국내 쇼케이스", "KOCCA AI web drama showcase — four titles"],
+    "desc": ["큐브베리가 KOCCA 뉴미디어 신기술 콘텐츠랩에서 만든 AI 웹드라마 4편을 2026년 11월 27일 공개했습니다. 140여 명이 참석했습니다.", "CUBEBERRY premiered four AI web dramas made through KOCCA’s New Media & Technology Content Lab on 27 November 2026 to around 140 attendees."],
+    "image": {
+      "src": "6.webp",
+      "w": 1600,
+      "h": 900
+    },
+    "body": [
+      ["큐브베리가 한국콘텐츠진흥원(KOCCA) 뉴미디어 신기술 콘텐츠랩 지원작인 AI 웹드라마 4편을 2026년 11월 27일 국내 쇼케이스에서 공개했습니다. 행사에는 140여 명이 참석했습니다.", "On 27 November 2026 CUBEBERRY premiered four AI web dramas supported by KOCCA’s New Media & Technology Content Lab. Around 140 people attended the showcase."],
+      ["공개한 작품은 〈이상한 나라의 이엘〉, 〈COLD SIGHT〉, 〈DIVISION 0〉, 〈목구령 포도청〉입니다. 큐브베리는 콘텐츠랩 운영기관으로서 CLAY PICTURES, 스튜디오 달감, SEQUENCE ONE, 풍년전파상과 각각 한 편씩 공동 제작했습니다.", "The four titles are Iel in Wonderland, COLD SIGHT, DIVISION 0 and Mokguryeong Police Post. As the lab’s operator, CUBEBERRY co-produced one title each with CLAY PICTURES, Studio Dalgam, SEQUENCE ONE and Pungnyeon Jeonpasang."],
+      ["네 작품 모두 큐브베리가 개발한 제작 도구 엑스콘다(XCONDA)로 만들었습니다.", "All four were made with XCONDA, the production tool developed by CUBEBERRY."]
+    ],
+    "works": ["kocca-content-lab", "iel-in-wonderland", "cold-sight", "division-0", "mokguryeong-police-post"]
+  }
+]

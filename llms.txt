@@ -1,18 +1,64 @@
-# CUBEBERRY · 큐브베리
+# 큐브베리 (CUBEBERRY)
 
-> 방송 제작진이 만드는 AI 드라마와 브랜드 영상. 대본과 콘티부터 AI 장면 제작, 편집과 납품까지 한 팀이 맡는 영상 제작사이며, AI 영상 제작 도구 XCONDA를 개발합니다.
+> 큐브베리(CUBEBERRY)는 KBS 드라마 PD 출신 이진서 대표가 2023년 8월 설립한 광주 기반 AI 영상 제작사입니다. AI 드라마와 방송·브랜드 영상을 만들고, 제작 도구 엑스콘다(XCONDA)를 직접 개발합니다.
 
-## 공식 링크
-
-- [큐브베리 홈](https://www.cuberry.kr/): 회사, 작품, 사업, 제작 기술, 소식, 문의
-- [XCONDA](https://www.xconda.ai/): AI 영상 제작 플랫폼
-- [XCONDA 허브](https://hub.xconda.ai/): 제품 공지, 가이드, 인사이트의 정본
-- [개인정보처리방침](https://www.cuberry.kr/privacy)
-- [이용약관](https://www.cuberry.kr/terms)
+기준일: 2027-01-02
 
 ## 회사 정보
 
-- 법인명: 주식회사 큐브베리
-- 대표: 이진서
-- 본사: 전남광주통합특별시 동구 금남로 193-12, 301호(금남로4가, 광주AI창업캠프2호) 61472
-- 문의: ceo@cubeberry.ai · 070-8095-2302
+- 회사 이름: 주식회사 큐브베리 (CUBEBERRY Co., Ltd.)
+- 대표: 이진서 (전 KBS 드라마 PD)
+- 설립: 2023년 8월
+- 본사: 전남광주통합특별시 동구 금남로 193-12, 301호 (61472)
+- 하는 일: AI 드라마와 방송·브랜드 영상 제작, AI 제작 실무 교육, 공공 콘텐츠 사업 운영
+- 개발한 도구: 엑스콘다(XCONDA): 대본 정리, 360° 배경, 인물 동선과 카메라를 설계하는 AI 영상 제작 도구
+- 사업자등록번호: 480-88-03079
+- 연락처: ceo@cubeberry.ai · 070-8095-2302
+
+## 주요 쪽
+
+- [첫 화면](https://www.cuberry.kr/)
+- [회사 소개](https://www.cuberry.kr/company/)
+- [자주 묻는 질문](https://www.cuberry.kr/faq/)
+- [작품 목록](https://www.cuberry.kr/works/)
+- [소식](https://www.cuberry.kr/news/)
+- [English](https://www.cuberry.kr/en/)
+
+## 작품
+
+- [이상한 나라의 이엘](https://www.cuberry.kr/works/iel-in-wonderland/): 판타지 어드벤처, 2026, 공동 제작
+- [〈한국전쟁 이동외상센터〉](https://www.cuberry.kr/works/korean-war-mobile-trauma-center/): KBS 특집 다큐멘터리, 2025, AI 영상 파트 제작
+- [목구령 포도청](https://www.cuberry.kr/works/mokguryeong-police-post/): 조선 요괴 코믹 수사극, 2026, 공동 제작
+- [DIVISION 0](https://www.cuberry.kr/works/division-0/): 오컬트 액션 스릴러, 2026, 공동 제작
+- [COLD SIGHT](https://www.cuberry.kr/works/cold-sight/): 생존 스릴러, 2026, 공동 제작
+- [〈TV동화 행복한 세상〉](https://www.cuberry.kr/works/tv-fairy-tale-happy-world/): AI 애니메이션, 2025, 애니메이션 제작
+- [〈성물〉](https://www.cuberry.kr/works/sacred-relics/): KBS 대기획 4부작 다큐멘터리, 2026, AI 영상 파트 제작
+- [〈전설의 고향: 구미호〉](https://www.cuberry.kr/works/hometown-legends-gumiho/): KBS1 어린이날 특집 · AI 애니메이션, 2025, 기획 · 제작
+- [한국드라마제작사협회 AI 실무 교육 1기](https://www.cuberry.kr/works/kdpa-ai-training/): 교육 · 현업 PD 33명, 2026, AI 실무 교육
+- [KOCCA 뉴미디어 신기술 콘텐츠랩](https://www.cuberry.kr/works/kocca-content-lab/): 공공 사업 · 운영기관, 2026, 운영기관 · 제작
+
+## 큐브베리 공지
+
+- [큐브베리, K-AI Startup Pitch Awards 장려상 수상](https://www.cuberry.kr/news/k-ai-startup-pitch-awards-2026/): 2026-12-22
+- [한국드라마제작사협회 AI 실무 교육 1기 수료 — 현업 PD 33명](https://www.cuberry.kr/news/kdpa-ai-training-cohort-1/): 2026-12-14
+- [KOCCA AI 웹드라마 4편 국내 쇼케이스](https://www.cuberry.kr/news/kocca-ai-web-drama-showcase/): 2026-11-27
+
+## 언론 보도
+
+- [Cubeberry’s Xconda Rehearses Sets, Storyboards and 3D Blocking Before AI Video Generation](https://www.cuberry.kr/press/vpland-xconda-3d-rehearsal/): VP Land, 2026-12-12
+- [Xconda, developed by Cubeberry, lets producers rehearse AI video in 3D before they generate it](https://www.cuberry.kr/press/prnewswire-xconda-launch/): PR Newswire 보도자료, 2026-12-10
+- [큐브베리, ‘전국민 AI 페스티벌’서 AI 웹드라마 제작 체험 부스 선보인다](https://www.cuberry.kr/press/news1-ai-festival-booth/): 뉴스1, 2026-12-07
+- [지상파 PD들이 만든 AI 드라마 4편 첫선…“제작비 걱정 없이 하고 싶은 이야기 했다”](https://www.cuberry.kr/press/ppss-ai-drama-premiere/): ㅍㅍㅅㅅ, 2026-11-28
+- [‘인공지능 전환’ 시대, 미디어는 어떻게 살아남을까?](https://www.cuberry.kr/press/danbinews-media-ax/): 단비뉴스, 2026-09-13
+- [엑스콘다, 바이트댄스 B2B 자회사 바이트플러스와 ‘시댄스 2.0’ 계약 체결](https://www.cuberry.kr/press/hankyung-business-byteplus-seedance/): 한경BUSINESS, 2026-06-18
+- [큐브베리, AI 영상제작플랫폼 ‘엑스콘다’ 오픈기념 신규가입자 전원 크레딧 100 무료증정](https://www.cuberry.kr/press/dt-xconda-open-event/): 디지털타임스, 2026-03-10
+- [큐브베리, AI 영상 제작의 새 표준 ‘엑스콘다’ 런칭](https://www.cuberry.kr/press/datanews-xconda-beta/): 데이터뉴스, 2026-03-03
+- [큐브베리, 관리형 품질 보증 AI 콘텐츠 제작 플랫폼 ‘에이콘다’ MVP 출시](https://www.cuberry.kr/press/hankyung-aiconda-mvp/): 한국경제, 2025-10-01
+- [큐브베리, 2025 스타트업 IR 챌린지 장려상 수상](https://www.cuberry.kr/press/worldtoday-startup-ir-challenge/): 월드투데이, 2025-07-16
+- [큐브베리 이진서 대표, 적은 제작비로 좋은 작품 만드는 환경 꿈꿔요](https://www.cuberry.kr/press/ilovecharacter-ceo-interview/): 아이러브캐릭터, 2025-05-05
+- [‘전설의 고향-구미호’ 16년 만의 재탄생! 국내 최초 AI 방송 애니메이션 어린이날 공개](https://www.cuberry.kr/press/sportskhan-gumiho/): 스포츠경향, 2025-05-03
+
+## 엑스콘다
+
+- [XCONDA](https://www.xconda.ai/): 제품 사이트
+- [XCONDA 허브](https://hub.xconda.ai/): 제품 공지, 사용법, 블로그의 원문

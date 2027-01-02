@@ -13,10 +13,11 @@
 | `robots.txt` · `sitemap.xml` | ✅ 완료 · **2026-10-29 이미지 sitemap·소스 경로 차단 추가** |
 | 구조화 데이터(JSON-LD) | ✅ 회사(Organization) → **2026-10-29 사이트·상품·FAQ·사업장 추가** |
 | 색인 정책 메타(robots·max-image-preview) | ✅ 2026-10-29 추가 |
-| JS 없는 크롤러용 정적 셸 | ✅ 있음 · **2026-10-29 화면과 값 일치(가격·특허·FAQ)** |
+| 스크립트를 안 돌리는 로봇이 읽는 글 | ✅ 2027-01 부터 빌드가 화면을 그대로 그려 넣음(손으로 적던 정적 셸은 삭제) |
 | 검색엔진 등록·사이트맵 제출 | ⬜ **남음 — 사람이 직접 해야 함**(3장) |
 | 네이버·다음 수집 요청 | ⬜ 남음(3장) |
-| 영문 정적 페이지 / `VideoObject` | ⬜ 선택 과제(4장) |
+| 글마다의 주소 · 영문 정적 페이지 | ✅ 2027-01 추가 — `docs/pages-guide.md` |
+| `VideoObject` | ⬜ 선택 과제(4장) |
 
 검증은 `npm run test:seo` 한 번으로 끝납니다(아래 5장).
 
@@ -25,15 +26,19 @@
 ## 1. 지금 색인이 되는 구조
 
 ```
-https://www.cuberry.kr/            ← 국문 정본 (canonical = 자기 자신)
-https://www.cuberry.kr/?lang=en    ← 영문 정본 (canonical = ?lang=en)
-        /en/ · /kr/                ← 진입용 별칭(noindex + meta refresh) → 위 두 주소로 보냄
+https://www.cuberry.kr/                 ← 국문 첫 화면
+https://www.cuberry.kr/works/{이름}/     ← 작품마다 한 쪽
+https://www.cuberry.kr/news/{이름}/      ← 공지마다 한 쪽
+https://www.cuberry.kr/press/{이름}/     ← 언론 보도마다 한 쪽
+https://www.cuberry.kr/company/ · /faq/
+https://www.cuberry.kr/en/…             ← 위 모든 쪽의 영문판
+        /kr/                            ← 진입용 별칭(noindex) → `/` 로 보냄
 ```
 
+- 첫 화면을 뺀 쪽은 스크립트 없이 열리는 HTML 입니다. 모두 `scripts/build-pages.mjs` 가 `landing/pages/*.json` 으로 만듭니다.
 - 랜딩은 **단일 HTML(React 단일 파일)** 이고, 콘텐츠 탭은 패널을 `hidden` 으로 감출 뿐 DOM 에서 지우지 않습니다.
   → 탭을 켜지 않아도 회사소개·스튜디오·XCONDA·문의의 모든 문구가 크롤러에게 그대로 읽힙니다.
-- `<noscript>` 안의 **정적 셸**은 JS 를 실행하지 않는 크롤러(네이버 예티 일부, 각종 미리보기 봇)를 위한 사본입니다.
-  2026-10-29 이전에는 이 사본의 가격·특허 수가 화면보다 오래된 값(29만원·특허 3건)이었습니다 → 지금은 화면과 같은 값입니다.
+- 첫 화면도 빌드할 때 React 화면을 그대로 그려 넣으므로, 스크립트를 실행하지 않는 로봇이 읽는 글과 화면의 글이 늘 같습니다.
 - GitHub Pages 가 저장소를 루트로 배포하므로 `/landing/`·`/docs/`·`/test/` 같은 **소스 경로도 같은 도메인에서 열립니다.**
   canonical 이 `/` 라 중복 색인은 막히지만, 검색 결과에 섞이지 않도록 `robots.txt` 에서 한 번 더 막았습니다.
 
@@ -50,10 +55,10 @@ https://www.cuberry.kr/?lang=en    ← 영문 정본 (canonical = ?lang=en)
 | 로고·아이콘 | `images/logo-512.png` · `images/logo-180.png` (원본 `cuberry-mark.webp` 에서 변환) | 구글 지식 패널용 **정사각 PNG 로고**(가로 워드마크 대신) · 홈 화면 아이콘(`apple-touch-icon`) |
 | 이미지 사이트맵 | `sitemap.xml` | `image:image` 확장 — 대표 이미지·히어로 스틸 4장(존재하는 파일만) |
 | 소스 경로 차단 | `robots.txt` | `/landing/` · `/docs/` · `/test/` · `/scripts/` · `/server/` · `README.md` · `package.json` · `render*.yaml` |
-| 회귀 테스트 | `test/seo.mjs` (`npm run test:seo`) | 96개 검사 — JSON-LD 파싱·노드 관계·가격 변환·FAQ 일치·정적 셸 동기화·sitemap 이미지 파일 존재·robots 규칙·아이콘 파일 존재 |
+| 회귀 테스트 | `test/seo.mjs` (`npm run test:seo`) | JSON-LD 파싱·노드 관계·가격 변환·FAQ 일치·로봇이 읽는 글과 화면의 일치·sitemap 이미지 파일 존재·robots 규칙·아이콘 파일 존재 |
 
 `test/seo.mjs` 는 **"화면에 보이는 값"과 "검색엔진이 읽는 값"이 같은지**를 봅니다.
-예를 들어 `content.ts` 의 가격을 118만원 → 130만원으로 바꾸고 빌드를 하지 않으면, 또는 빌드는 했는데 정적 셸을 손대지 않으면 실패합니다.
+예를 들어 `content.ts` 의 가격을 118만원 → 130만원으로 바꾸고 빌드를 하지 않으면 실패합니다.
 
 ---
 
@@ -64,7 +69,7 @@ https://www.cuberry.kr/?lang=en    ← 영문 정본 (canonical = ?lang=en)
 | # | 할 일 | 어디서 | 확인 방법 |
 | --- | --- | --- | --- |
 | 1 | **Google Search Console** 에 `www.cuberry.kr` 속성 등록 | search.google.com/search-console | 도메인 속성은 DNS TXT 로 인증(`cuberry.kr` TXT 는 이미 있음 — **삭제 금지**). URL 접두어 속성은 GitHub Pages 파일 업로드로 인증 |
-| 2 | **사이트맵 제출** `https://www.cuberry.kr/sitemap.xml` | Search Console → Sitemaps | 상태가 "성공"이고 검색된 URL 이 2개인지 |
+| 2 | **사이트맵 제출** `https://www.cuberry.kr/sitemap.xml` | Search Console → Sitemaps | 상태가 "성공"이고 검색된 URL 수가 `npm run build` 끝에 나오는 "색인 목록" 수와 같은지 |
 | 3 | **네이버 서치어드바이저** 등록 + 사이트맵 제출 | searchadvisor.naver.com | 소유확인은 **HTML 파일**(`naver…html`) 권장 → `npm run seo:verify -- naver….html`. 메타 태그 방식이면 `landing/index.html` `<head>` 에 `naver-site-verification` 한 줄 추가 후 `npm run build:landing` 커밋 |
 | 4 | **다음 검색등록** (daum) | register.search.daum.net | 국문 정본 `/` 만 등록 |
 | 5 | **리치 결과 테스트**로 구조화 데이터 확인 | search.google.com/test/rich-results | `FAQ` · `제품/서비스` · `조직` 항목이 "감지됨" 으로 뜨는지 |
@@ -118,7 +123,7 @@ DNS 담당자가 따로 있거나 Route 53 접근이 어려울 때 쓰는 방식
    네이버 파일 내용도 `naver-site-verification: <파일명>` 한 줄입니다(스크립트가 자동으로 채웁니다).
 4. 커밋·푸시 → `https://www.cuberry.kr/<파일명>` 200 확인 → 서치어드바이저 **소유확인**
 5. **요청 → 사이트맵 제출** 에 `https://www.cuberry.kr/sitemap.xml`
-6. **요청 → 웹페이지 수집** 에서 `/` 와 `/?lang=en` 을 한 번씩 요청(초기 반영 단축)
+6. **요청 → 웹페이지 수집** 에서 `/` 와 `/en/` 을 한 번씩 요청(초기 반영 단축)
 
 > 네이버는 `robots.txt` 의 `Allow: /` 를 그대로 따릅니다. 현재 `robots.txt` 는 소스·문서 경로만 막고
 > 본문(`/`)·`/images/`·`/sitemap.xml` 은 열어 두었으므로 추가 설정이 필요 없습니다.
@@ -135,7 +140,7 @@ Search Console·서치어드바이저 모두 **www 속성**에 제출하세요.
 **알아둘 점**
 
 - 인증 파일은 **삭제하지 마세요.** 지우면 Search Console 소유권이 풀립니다(재인증 필요).
-- 속성은 `https://www.cuberry.kr/` 접두어 기준이라 **`/`·`/?lang=en` 은 포함**되지만, apex(`https://cuberry.kr/`)는 별도 속성입니다. DNS 인증이 가능해지면 도메인 속성으로 옮기는 편이 깔끔합니다(기존 인증 파일은 그대로 둬도 무해).
+- 속성은 `https://www.cuberry.kr/` 접두어 기준이라 **`/` 아래 모든 쪽이 포함**되지만, apex(`https://cuberry.kr/`)는 별도 속성입니다. DNS 인증이 가능해지면 도메인 속성으로 옮기는 편이 깔끔합니다(기존 인증 파일은 그대로 둬도 무해).
 
 ---
 
@@ -143,9 +148,7 @@ Search Console·서치어드바이저 모두 **www 속성**에 제출하세요.
 
 | 항목 | 지금 상태 | 하면 좋은 점 | 비용 |
 | --- | --- | --- | --- |
-| 영문 정적 페이지 | `/?lang=en` 은 브라우저에서 문구가 바뀌지만 **HTML `<head>` 는 국문** | 영문 검색 유입(구글 .com) 확대 | 중 — `/en/` 을 별도 정적 페이지로 만들고 사이트맵·hreflang 을 그 주소로 전환 |
 | `VideoObject` 구조화 데이터 | 없음 | 작품 영상이 검색 결과에 썸네일과 함께 노출 | 소 — 포트폴리오 중 공개 URL 이 있는 작품만 |
-| 작품별 개별 URL | 앵커(`#works`) 하나 | 작품명 검색 유입 | 중 — CMS 포트폴리오를 `/works/{slug}` 로 |
 | IndexNow / 네이버 수집 요청 자동화 | 없음 | 배포 직후 색인 반영 단축 | 소 — 빌드 후 스크립트 1개 |
 | CMS 값과 구조화 데이터 연동 | 빌드 시점의 기본값 고정 | 어드민에서 가격을 바꾸면 JSON-LD 도 즉시 반영 | 소 — 런타임에 JSON-LD 재생성 |
 
@@ -154,7 +157,8 @@ Search Console·서치어드바이저 모두 **www 속성**에 제출하세요.
 ## 5. 검증 방법
 
 ```bash
-npm run test:seo        # 색인 정책·JSON-LD·정적 셸·사이트맵·robots·아이콘 (96건)
+npm run test:seo        # 색인 정책·JSON-LD·로봇이 읽는 글·사이트맵·robots·아이콘
+npm run test:pages      # 글마다의 쪽: 제목·설명·정본 주소·언어 짝·끊어진 링크·색인 목록 대조
 npm run test:domain     # canonical·hreflang·별칭 페이지·CNAME·DNS 파일 (66건)
 npm test                # 전체 (위 두 개 포함)
 npm run build:landing   # landing/ → 루트 index.html 갱신 후 **커밋**
@@ -165,12 +169,14 @@ npm run build:landing   # landing/ → 루트 index.html 갱신 후 **커밋**
 1. `https://www.cuberry.kr/robots.txt` · `/sitemap.xml` 이 200 인지
 2. 페이지 소스에서 `application/ld+json` 이 **2블록**(회사 + 그래프)인지
 3. 카카오톡·슬랙에 링크를 붙였을 때 제목·설명·이미지가 나오는지
-4. `?lang=en` 으로 열었을 때 제목·설명·`og:url` 이 영문 주소로 바뀌는지(브라우저 기준)
-5. Search Console → 색인 생성 → "색인된 페이지 수"가 2개로 수렴하는지(별칭 `/en/`·`/kr/` 는 제외)
+4. `/en/` 을 열었을 때 제목·설명·`og:url` 이 영문인지, `/?lang=en` 이 `/en/` 으로 옮겨 가는지
+5. Search Console → 색인 생성 → "색인된 페이지 수"가 사이트맵의 주소 수에 가까워지는지(별칭 `/kr/` 는 제외)
 
 ---
 
 ## 6. 검증 기록 — 2026-10-30 등록 완료
+
+> 당시 기록입니다. 2027-01 에 주소 구조가 바뀌어 사이트맵의 주소 수와 영문 주소(`/en/`)가 달라졌습니다.
 
 구글·네이버 소유확인과 사이트맵 제출을 마쳤습니다. 아래는 **실제 배포본에 요청을 보내 확인한 결과**입니다.
 

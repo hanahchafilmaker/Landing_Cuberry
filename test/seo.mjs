@@ -144,42 +144,38 @@ const faqComponent = read("landing/src/components/Faq.tsx");
 expect("OfferCatalog 의 #pricing 앵커가 실제 섹션", /id="pricing"/.test(pricing), true);
 expect("FAQPage 의 #faq 앵커가 실제 섹션", /id="faq"/.test(faqComponent), true);
 
-// ── ③ JS 없는 크롤러용 정적 셸 ────────────────────────────────
-console.log("\n[3] 크롤러용 정적 셸(noscript) — 화면과 같은 값인지");
-for (const [label, html] of [
-  ["landing/index.html(원본)", source],
-  ["index.html(빌드 산출물)", built],
-]) {
-  expect(`${label}: 정적 셸 있음`, html.includes('class="crawler-shell"'), true);
-  expect(`${label}: 특허 4건(화면과 일치)`, html.includes("<strong>4건</strong>"), true);
-  expect(`${label}: 현재 상품 가격(118만원)`, html.includes(services[0].price.replace("~", "~")), true);
-  expect(`${label}: 옛 가격(29만원) 남아 있지 않음`, html.includes("29만원"), false);
-  expect(`${label}: 옛 상품 구성(120초) 남아 있지 않음`, html.includes("120초"), false);
-  expect(`${label}: FAQ 문구 포함`, html.includes(faqs[0].q), true);
-  expect(`${label}: 연락 이메일`, html.includes("ceo@cubeberry.ai"), true);
-}
+// ── ③ 스크립트 없이 읽히는 글 ─────────────────────────────────
+// 예전에는 noscript 안에 사람이 따로 적은 글이 있어 화면과 어긋났다(옛 작품·옛 가격이 남음).
+// 이제 빌드가 React 화면을 그대로 그려 #root 에 넣는다. 원본에는 글을 따로 적지 않는다.
+console.log("\n[3] 스크립트를 실행하지 않는 로봇이 읽는 글 — 화면과 같은 값인지");
+const shellText = (html) => html.slice(html.indexOf('<div id="root">')).replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+expect("원본에는 손으로 적은 글이 없음", source.includes("crawler-shell") || !source.includes('<div id="root"></div>'), false);
+const koText = shellText(built);
+const enText = shellText(read("en/index.html"));
+expect("국문: 충분한 글이 들어 있음(3,000자 이상)", koText.length > 3000, true);
+expect("영문: 충분한 글이 들어 있음(3,000자 이상)", enText.length > 3000, true);
+for (const service of services) expect(`국문: 상품 ${service.name} · ${service.price}`, koText.includes(service.name) && koText.includes(service.price), true);
+expect("국문: 첫 FAQ 질문", koText.includes(faqs[0].q), true);
+expect("국문: 연락 이메일", koText.includes("ceo@cubeberry.ai"), true);
+expect("영문: 국문이 남아 있지 않음", enText.replace(/큐브베리/g, "").match(/\S*[가-힣]+\S*/g) || [], []);
 
 // ── ④ sitemap.xml ────────────────────────────────────────────
+// 글마다의 주소가 모두 들어 있는지는 test/pages.mjs 가 쪽 파일과 하나씩 대조한다.
 console.log("\n[4] sitemap.xml — 주소 · 이미지 확장");
 expect("이미지 확장 네임스페이스 선언", sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'), true);
-expect("국문·영문 2개 주소", occurrences(sitemap, "<loc>"), 2);
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+expect("국문·영문 첫 화면이 모두 있음", [locs.includes(`${OFFICIAL}/`), locs.includes(`${OFFICIAL}/en/`)], [true, true]);
+expect("주소가 겹치지 않음", new Set(locs).size, locs.length);
 expect("모든 loc 가 정본 도메인", locs.every((loc) => loc.startsWith(`${OFFICIAL}/`)), true);
 expect("미러 주소 없음", occurrences(sitemap, MIRROR), 0);
 const lastmods = sitemap.match(/<lastmod>[^<]+<\/lastmod>/g) || [];
-expect("lastmod 2개", lastmods.length, 2);
-expect(
-  "lastmod 형식(yyyy-mm-dd)",
-  lastmods.every((tag) => /^<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>$/.test(tag)),
-  true,
-);
+expect("주소마다 lastmod 하나", lastmods.length, locs.length);
+expect("lastmod 형식(yyyy-mm-dd)", lastmods.every((tag) => /^<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>$/.test(tag)), true);
 const imageLocs = [...sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((match) => match[1]);
 expect("이미지 항목 있음", imageLocs.length >= 3, true);
 expect("이미지 주소는 정본 도메인", imageLocs.every((loc) => loc.startsWith(`${OFFICIAL}/`)), true);
-for (const loc of new Set(imageLocs)) {
-  expect(`이미지 파일 존재: ${loc.replace(OFFICIAL + "/", "")}`, exists(loc.replace(`${OFFICIAL}/`, "")), true);
-}
-expect("이미지 sitemap 은 noindex 별칭(/en/·/kr/)을 담지 않음", /<loc>[^<]*\/(en|kr)\/<\/loc>/.test(sitemap), false);
+expect("이미지 파일이 모두 있음", [...new Set(imageLocs)].filter((loc) => !exists(loc.replace(`${OFFICIAL}/`, ""))), []);
+expect("noindex 별칭(/kr/)은 담지 않음", locs.some((loc) => /\/kr\//.test(loc)), false);
 
 // ── ⑤ robots.txt ────────────────────────────────────────────
 console.log("\n[5] robots.txt — 본문은 열고 소스·어드민은 닫기");
@@ -192,6 +188,11 @@ for (const blocked of ["/landing/", "/docs/", "/test/", "/scripts/", "/server/",
   expect(`소스 경로 차단: ${blocked}`, new RegExp(`^Disallow: ${blocked.replace(/[/.]/g, "\\$&")}$`, "m").test(robots), true);
 }
 expect("이미지는 막지 않음(/images/ Disallow 없음)", /^Disallow: \/images/m.test(robots), false);
+// 로봇은 자기 이름이 적힌 묶음 하나만 따른다 — AI 검색 로봇 묶음에도 같은 금지 목록이 있어야 한다.
+const groups = robots.split(/\n\s*\n/).filter((block) => /^User-agent:/m.test(block));
+const groupOf = (name) => groups.find((block) => new RegExp(`^User-agent: ${name}$`, "m").test(block)) || "";
+expect("AI 검색 로봇(OAI-SearchBot)은 글을 읽되 관리자·서버 폴더는 못 봄", /^Allow: \/$/m.test(groupOf("OAI-SearchBot")) && /^Disallow: \/server\/$/m.test(groupOf("OAI-SearchBot")), true);
+expect("AI 모델 학습용 로봇(GPTBot · ClaudeBot)은 막음", ["GPTBot", "ClaudeBot"].every((name) => /^Disallow: \/$/m.test(groupOf(name))), true);
 expect("사이트맵 주소 안내", robots.includes(`Sitemap: ${OFFICIAL}/sitemap.xml`), true);
 expect("robots 에 미러 주소 없음", occurrences(robots, MIRROR), 0);
 
@@ -247,7 +248,7 @@ for (const name of verifyFiles) {
 }
 // 이름 규칙 밖의 *.html 이 루트에 늘어나면 서버 라우트·robots 가정이 흔들린다.
 const strayHtml = rootFiles.filter(
-  (name) => /\.(html|xml)$/i.test(name) && !isVerificationFile(name) && !["index.html", "sitemap.xml", "404.html"].includes(name),
+  (name) => /\.(html|xml)$/i.test(name) && !isVerificationFile(name) && !["index.html", "sitemap.xml", "feed.xml", "404.html"].includes(name),
 );
 expect("규칙 밖의 루트 html/xml 없음", strayHtml, []);
 
